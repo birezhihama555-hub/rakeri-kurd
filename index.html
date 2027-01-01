@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ڕاکەری کورد PRO – 3D Realistic Edition</title>
+<title>ڕاکەری کورد PRO – 3D Master Edition</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#070e14;color:#f3f7f9;font-family:Tahoma,Arial,sans-serif;user-select:none}
@@ -16,9 +16,9 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .icon-btn{width:38px;height:38px;border-radius:9px;border:1px solid rgba(226,180,75,.72);background:#152836;color:#fae096;font-size:15px;font-weight:bold;cursor:pointer}
 #controls{position:fixed;bottom:12px;left:12px;right:12px;display:none;justify-content:space-between;direction:ltr;pointer-events:none;z-index:10}
 .ctrl-row{display:flex;gap:8px;pointer-events:auto}
-.ctrl-btn{width:58px;height:58px;border-radius:15px;border:1.5px solid rgba(250,224,150,.78);background:rgba(14,29,39,.82);color:#fff;font-size:19px;font-weight:bold;cursor:pointer;touch-action:none}
+.ctrl-btn{width:56px;height:56px;border-radius:15px;border:1.5px solid rgba(250,224,150,.78);background:rgba(14,29,39,.82);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;touch-action:none}
 .panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,10,15,.88);padding:12px;z-index:25;overflow-y:auto}
-.card{width:min(660px,100%);max-height:92dvh;overflow-y:auto;background:#101f2b;border:1.5px solid rgba(226,180,75,.72);border-radius:18px;padding:16px}
+.card{width:min(680px,100%);max-height:92dvh;overflow-y:auto;background:#101f2b;border:1.5px solid rgba(226,180,75,.72);border-radius:18px;padding:16px}
 h1,h2{margin:0 0 6px;color:#fae096;text-align:center}
 h1{font-size:23px}
 h2{font-size:18px}
@@ -45,7 +45,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b1620;padding:8px 10px;border-radius:9px;margin:5px 0;font-size:12.5px}
 .custom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px;margin:8px 0}
 .custom-box{background:#0b1620;border:1px solid rgba(226,180,75,.28);border-radius:10px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:5px}
-.preview-wrap{display:flex;justify-content:center;background:#081219;border:1px solid rgba(226,180,75,.35);border-radius:14px;padding:8px;margin-bottom:8px}
+.preview-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;background:#081219;border:1px solid rgba(226,180,75,.35);border-radius:14px;padding:8px;margin-bottom:8px}
 .quest-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b1620;border:1px solid rgba(226,180,75,.28);border-radius:10px;padding:9px;margin:6px 0;font-size:12.5px}
 .days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin:8px 0}
 .day-box{background:#0b1620;border:1px solid rgba(226,180,75,.32);border-radius:9px;padding:7px;text-align:center;font-size:11.5px;cursor:pointer}
@@ -72,11 +72,12 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
       <div class="chip">🏔️ <span id="hudZone">گوندی کوردی</span></div>
       <div class="chip">🌤️ <span id="hudWeather">ڕۆژ</span></div>
       <div class="chip">⚠️ دوژمن: <span id="hudChaser">0%</span></div>
-      <div class="chip" id="hudBoss" style="display:none;color:#ff9b9b;border-color:#ff5555">👑 سەرکردە: <span id="hudBossHp">100</span></div>
+      <div class="chip" id="hudBoss" style="display:none;color:#ff9b9b;border-color:#ff5555">🐉 ئەژدیها/سەرکردە: <span id="hudBossHp">100</span></div>
     </div>
     <div class="hud-row power-bar" id="hudPowers"></div>
   </div>
   <div class="hud-btns">
+    <button class="icon-btn" id="btnDanceHud" title="ڕەقص و شادی کوردی (E)">💃</button>
     <button class="icon-btn" id="btnMuteHud">🔊</button>
     <button class="icon-btn" id="btnShopHud">🛍️</button>
     <button class="icon-btn" id="btnPauseHud">⏸️</button>
@@ -89,6 +90,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     <button class="ctrl-btn" id="btnRight">➡️</button>
   </div>
   <div class="ctrl-row">
+    <button class="ctrl-btn" id="btnDance" title="هەڵپەڕکێ">💃</button>
     <button class="ctrl-btn" id="btnSlide">⬇️</button>
     <button class="ctrl-btn" id="btnJump">⬆️</button>
   </div>
@@ -99,7 +101,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
 <div class="panel" id="menuPanel">
   <div class="card">
     <h1>ڕاکەری کورد PRO — 3D</h1>
-    <p class="sub">کارەکتەری مرۆڤی 3D واقیعی بە جل‌وبەرگی ڕەسەنی کوردی و گەشتی تەواوی کوردستان</p>
+    <p class="sub">هێلیکۆپتەر • ژێر ئاو • ماتۆڕی بەفر • قەڵا و مێژوو • پارکور • ئەژدیهای ئەفسانەیی • پاڵەوانیەتی • شەوی شار • هەڵپەڕکێی کوردی</p>
     <input type="text" id="playerNameInput" maxlength="20" placeholder="ناوی یاریزان...">
     <div class="row">
       <button class="choice" id="chooseMale">کوڕی کورد</button>
@@ -108,9 +110,10 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     <div class="row">
       <button class="btn btn-gold" id="btnStart" style="flex:1">دەستپێکردن</button>
       <button class="btn btn-purple" id="btnStart2P" style="flex:1">دۆخی ٢ یاریزان</button>
+      <button class="btn btn-teal" id="btnOpenTourney" style="flex:1">پاڵەوانیەتی</button>
     </div>
     <div class="row">
-      <button class="btn btn-teal" id="btnOpenChar" style="flex:1">دروستکردنی کارەکتەری 3D</button>
+      <button class="btn btn-teal" id="btnOpenChar" style="flex:1">ستۆدیۆی 3D</button>
       <button class="btn btn-dark" id="btnOpenShop" style="flex:1">دوکان</button>
       <button class="btn btn-dark" id="btnOpenQuests" style="flex:1">ئەرک و ٧ ڕۆژ</button>
     </div>
@@ -124,31 +127,39 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   </div>
 </div>
 
+<div class="panel" id="tourneyPanel" style="display:none">
+  <div class="card">
+    <h2>🏆 پاڵەوانیەتی و مێدالیای تایبەت</h2>
+    <p class="sub">قۆناغەکان ببڕە بۆ بردنەوەی مێدالیای زێڕین، زیوین، برۆنزی و خەڵاتی دراو!</p>
+    <div id="tourneyList"></div>
+    <div class="row">
+      <button class="btn btn-purple" id="btnStartTourney" style="flex:1">دەستپێکردنی پاڵەوانیەتی</button>
+      <button class="btn btn-gold" id="btnCloseTourney" style="flex:1">داخستن</button>
+    </div>
+  </div>
+</div>
+
 <div class="panel" id="charPanel" style="display:none">
   <div class="card">
     <h2>ستۆدیۆی کارەکتەری 3D (واقیعی)</h2>
     <div class="preview-wrap">
       <canvas id="previewCanvas" width="240" height="260"></canvas>
+      <button class="btn btn-purple" id="btnPreviewDance">💃 تاقیکردنەوەی هەڵپەڕکێی کوردی</button>
     </div>
     <div class="row">
       <button class="choice" id="charMale">کوڕی کورد</button>
       <button class="choice" id="charFemale">کچی کورد</button>
     </div>
     <div class="custom-grid">
-      <div class="custom-box">
-        <span>ڕەنگی پێستی واقیعی</span>
-        <input type="color" id="skinToneInput">
-      </div>
-      <div class="custom-box">
-        <span>شێوەی ڕووخسار</span>
+      <div class="custom-box"><span>ڕەنگی پێستی واقیعی</span><input type="color" id="skinToneInput"></div>
+      <div class="custom-box"><span>شێوەی ڕووخسار</span>
         <select id="faceShapeSelect">
           <option value="oval">هێلکەیی سروشتی</option>
           <option value="chiseled">تیژ و پیاوانە</option>
           <option value="soft">نەرم و ناسک</option>
         </select>
       </div>
-      <div class="custom-box">
-        <span>ڕەنگی چاوی واقیعی</span>
+      <div class="custom-box"><span>ڕەنگی چاوی واقیعی</span>
         <select id="eyeColorSelect">
           <option value="#2c1d14">قاوەیی تۆخ (کوردی)</option>
           <option value="#4a3222">هەنگوینی</option>
@@ -156,8 +167,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
           <option value="#294866">شینی سارد</option>
         </select>
       </div>
-      <div class="custom-box">
-        <span>شێوازی قژ</span>
+      <div class="custom-box"><span>شێوازی قژ</span>
         <select id="hairStyleSelect">
           <option value="short_crop">کورتی سروشتی</option>
           <option value="layered_wave">شەپۆلی چیندار</option>
@@ -165,38 +175,29 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
           <option value="bun_tie">بەستراو لە پشتەوە</option>
         </select>
       </div>
-      <div class="custom-box">
-        <span>ڕەنگی قژ</span>
-        <input type="color" id="hairColorInput">
-      </div>
-      <div class="custom-box">
-        <span>ڕیش</span>
+      <div class="custom-box"><span>ڕەنگی قژ</span><input type="color" id="hairColorInput"></div>
+      <div class="custom-box"><span>ڕیش</span>
         <select id="beardStyleSelect">
           <option value="none">بێ ڕیش</option>
           <option value="stubble">ڕیشی کورتی ڕێک</option>
           <option value="full">ڕیشی پڕ و سروشتی</option>
         </select>
       </div>
-      <div class="custom-box">
-        <span>سمێڵ</span>
+      <div class="custom-box"><span>سمێڵ</span>
         <select id="mustacheStyleSelect">
           <option value="none">بێ سمێڵ</option>
           <option value="natural">سمێڵی سروشتی</option>
           <option value="thick">سمێڵی پڕ</option>
         </select>
       </div>
-      <div class="custom-box">
-        <span>پێکهاتەی جەستە</span>
+      <div class="custom-box"><span>پێکهاتەی جەستە</span>
         <select id="bodyBuildSelect">
           <option value="athletic">وەرزشی ڕێک</option>
           <option value="lean">باریک و خێرا</option>
           <option value="broad">پان و بەهێز</option>
         </select>
       </div>
-      <div class="custom-box">
-        <span>ڕەنگی ماتۆڕ / پاسکیل / بۆرد</span>
-        <input type="color" id="gearColorPicker">
-      </div>
+      <div class="custom-box"><span>ڕەنگی ماتۆڕ / پاسکیل / هێلیکۆپتەر</span><input type="color" id="gearColorPicker"></div>
     </div>
     <div id="equippedSummary" class="setting-row" style="flex-direction:column;align-items:flex-start"></div>
     <div class="row">
@@ -218,7 +219,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
       <button class="tab" data-cat="belt">پشتێن</button>
       <button class="tab" data-cat="shoes">پێڵاو</button>
       <button class="tab" data-cat="goldset">زێڕین</button>
-      <button class="tab" data-cat="gear">سواری و ئامێر</button>
+      <button class="tab" data-cat="gear">هێلیکۆپتەر و ئامێر</button>
       <button class="tab" data-cat="pet">هاوڕێی ئاژەڵی</button>
       <button class="tab" data-cat="power">توانای تایبەت</button>
     </div>
@@ -333,7 +334,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
 
 <script>
 (() => {
-  const KEY = "rakari_kurd_pro_3d_realistic_v1";
+  const KEY = "rakari_kurd_pro_3d_master_v3";
   const TODAY = new Date().toISOString().slice(0,10);
 
   const SHOP_ITEMS = [
@@ -353,33 +354,45 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     { id:"shoes_2", cat:"shoes", name:"کڵاشی هەورامی", price:240, color:"#ece5d5", accent:"#3a2d24" },
     { id:"gold_1", cat:"goldset", name:"تاقمی زێڕینی کوردی", price:850, color:"#c99324", accent:"#fff2b8" },
     { id:"gold_2", cat:"goldset", name:"تاقمی زێڕینی زاگرۆس", price:1300, color:"#b07517", accent:"#ffe680" },
+    // Vehicles & Gear (including Helicopter & Snowmobile)
     { id:"gear_none", cat:"gear", name:"بەبێ ئامێر", price:0, color:"#4c6473", accent:"#82a1b3" },
     { id:"gear_bike", cat:"gear", name:"پاسکیلی خێرا", price:260, color:"#2d8a75", accent:"#66d4ba" },
     { id:"gear_moto", cat:"gear", name:"ماتۆڕی کوردستان", price:480, color:"#b33939", accent:"#ff7b7b" },
+    { id:"gear_snowmobile", cat:"gear", name:"ماتۆڕی بەفر", price:720, color:"#0ea5e9", accent:"#e0f2fe" },
     { id:"gear_horse", cat:"gear", name:"ئەسپی کوردی", price:650, color:"#6e4226", accent:"#e2b44b" },
     { id:"gear_board", cat:"gear", name:"بۆردی خێرا", price:540, color:"#2b6cb0", accent:"#90cdf4" },
     { id:"gear_jetpack", cat:"gear", name:"جێتپاک", price:950, color:"#d69e2e", accent:"#fefcbf" },
     { id:"gear_carpet", cat:"gear", name:"قالیچەی فڕیو", price:1100, color:"#822727", accent:"#f6e05e" },
+    { id:"gear_heli", cat:"gear", name:"هێلیکۆپتەری کوردستان", price:1450, color:"#15803d", accent:"#fde047" },
+    // Animal Companions (Wolf, Horse, Dog, Eagle)
     { id:"pet_none", cat:"pet", name:"بەبێ ئاژەڵ", price:0, color:"#4a5568", accent:"#a0aec0" },
     { id:"pet_eagle", cat:"pet", name:"هاوڕێی هەڵۆ", price:380, color:"#5c4033", accent:"#f5e8c8" },
     { id:"pet_wolf", cat:"pet", name:"هاوڕێی گورگ", price:460, color:"#4a5568", accent:"#e2e8f0" },
     { id:"pet_dog", cat:"pet", name:"هاوڕێی سەگ", price:300, color:"#8b5a2b", accent:"#f6ad55" },
+    { id:"pet_horse", cat:"pet", name:"هاوڕێی ئەسپ", price:520, color:"#6e4226", accent:"#e2b44b" },
+    // Powers
     { id:"pow_magnet", cat:"power", name:"موگناتیسی دراو", price:220, color:"#9b2c2c", accent:"#feb2b2", consumable:true },
     { id:"pow_shield", cat:"power", name:"قەڵغانی پاراستن", price:260, color:"#2b6cb0", accent:"#bee3f8", consumable:true },
     { id:"pow_double", cat:"power", name:"دراوی دووئەوەندە", price:320, color:"#b7791f", accent:"#fefcbf", consumable:true }
   ];
 
   const STORY_ZONES = [
-    { name:"گوندی کوردی", skyTop:"#1c4a5e", skyBot:"#e7c88d", ground:"#2f5a3a", road:"#393530", line:"#e2b44b" },
-    { name:"شاخەکانی هەورامان", skyTop:"#14364a", skyBot:"#dcb882", ground:"#274f38", road:"#323940", line:"#fae096" },
-    { name:"دۆڵی زاگرۆس", skyTop:"#11403b", skyBot:"#c4e0b1", ground:"#215938", road:"#2b393e", line:"#8ce0b7" },
-    { name:"هەولێر", skyTop:"#1a2c44", skyBot:"#dfb179", ground:"#353f47", road:"#252a30", line:"#f2ca68" },
-    { name:"سلێمانی", skyTop:"#1f2d47", skyBot:"#cfa684", ground:"#2d453b", road:"#2c2f34", line:"#fae096" },
-    { name:"دهۆک", skyTop:"#16384d", skyBot:"#b9d6c6", ground:"#254e3c", road:"#2a3238", line:"#7dd3fc" },
-    { name:"هەڵەبجە", skyTop:"#1b3a34", skyBot:"#d8d29c", ground:"#2b593c", road:"#313632", line:"#f0c766" },
-    { name:"قەڵای کۆن", skyTop:"#261c33", skyBot:"#b37a62", ground:"#382d26", road:"#26211e", line:"#e2b44b" },
-    { name:"مەرحەلەی ژێر ئاو", skyTop:"#04243b", skyBot:"#0c5d78", ground:"#0b3a4f", road:"#0c3c52", line:"#5eead4" },
-    { name:"شوێنی ئەفسانەیی", skyTop:"#2b1055", skyBot:"#7597de", ground:"#231942", road:"#191626", line:"#fde047" }
+    { name:"گوندی کوردی", type:"village", skyTop:"#1c4a5e", skyBot:"#e7c88d", ground:"#2f5a3a", road:"#393530", line:"#e2b44b" },
+    { name:"شاخە بەفراوییەکان", type:"snow_mt", skyTop:"#14364a", skyBot:"#b9d8eb", ground:"#dbeafe", road:"#3b4652", line:"#7dd3fc" },
+    { name:"شاخەکانی هەورامان", type:"mountain", skyTop:"#14364a", skyBot:"#dcb882", ground:"#274f38", road:"#323940", line:"#fae096" },
+    { name:"دۆڵی زاگرۆس", type:"valley", skyTop:"#11403b", skyBot:"#c4e0b1", ground:"#215938", road:"#2b393e", line:"#8ce0b7" },
+    { name:"هەولێر — قەڵای کۆن", type:"citadel", skyTop:"#1a2c44", skyBot:"#dfb179", ground:"#353f47", road:"#252a30", line:"#f2ca68" },
+    { name:"شەوی شاری سلێمانی", type:"city_night", skyTop:"#040814", skyBot:"#152847", ground:"#141a24", road:"#1d222c", line:"#38bdf8" },
+    { name:"دهۆک — پارکور", type:"parkour_city", skyTop:"#16384d", skyBot:"#b9d6c6", ground:"#254e3c", road:"#303940", line:"#fbbf24" },
+    { name:"مەرحەلەی ژێر ئاو", type:"underwater", skyTop:"#021e33", skyBot:"#095670", ground:"#09364a", road:"#0c3c52", line:"#5eead4" },
+    { name:"هەڵەبجە", type:"valley", skyTop:"#1b3a34", skyBot:"#d8d29c", ground:"#2b593c", road:"#313632", line:"#f0c766" },
+    { name:"شاری ئەژدیهای ئەفسانەیی", type:"dragon", skyTop:"#260b3d", skyBot:"#8a2e3e", ground:"#24142b", road:"#1b1320", line:"#fde047" }
+  ];
+
+  const TOURNEY_TIERS = [
+    { id:"t1", name:"جامی برۆنزی زاگرۆس", targetScore:1200, rewardCoins:200, medal:"🥉" },
+    { id:"t2", name:"جامی زیوینی هەولێر", targetScore:2500, rewardCoins:450, medal:"🥈" },
+    { id:"t3", name:"جامی زێڕینی کوردستان", targetScore:4500, rewardCoins:900, medal:"🥇" }
   ];
 
   const DEFAULT_QUESTS = [
@@ -389,22 +402,18 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   ];
 
   const DEFAULT_STATE = {
-    name:"یاریزان", gender:"male", coins:250, xp:0, level:1, medals:0, chests:0, mystery:0,
-    gearColor:"#b33939",
+    name:"یاریزان", gender:"male", coins:350, xp:0, level:1, medals:0, chests:0, mystery:0,
+    gearColor:"#15803d",
     custom:{
-      skinTone:"#c89674",
-      faceShape:"oval",
-      eyeColor:"#2c1d14",
-      hairStyle:"short_crop",
-      hairColor:"#1c1714",
-      beardStyle:"stubble",
-      mustacheStyle:"natural",
-      bodyBuild:"athletic"
+      skinTone:"#c89674", faceShape:"oval", eyeColor:"#2c1d14",
+      hairStyle:"short_crop", hairColor:"#1c1714",
+      beardStyle:"stubble", mustacheStyle:"natural", bodyBuild:"athletic"
     },
     owned:["shirt_1","pants_1","head_1","belt_1","shoes_1","gear_none","pet_none"],
     equipped:{ shirt:"shirt_1", pants:"pants_1", head:"head_1", belt:"belt_1", shoes:"shoes_1", goldset:null, gear:"gear_none", pet:"pet_none" },
     powers:{ magnet:1, shield:1, double:1 },
     settings:{ sound:true, speedMode:"calm", touchMode:"auto", weather:"auto", season:"summer" },
+    claimedTourneys:[],
     loginStreak:1, lastLoginDate:TODAY, claimedDays:[],
     questDate:TODAY, quests:JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
     leaderboard:[{ name:"ئاراس", score:1500, stage:4, coins:110 }]
@@ -425,7 +434,8 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
         owned:[...new Set([...b.owned, ...(Array.isArray(p.owned)?p.owned:[])])],
         equipped:{...b.equipped,...(p.equipped||{})},
         powers:{...b.powers,...(p.powers||{})},
-        settings:{...b.settings,...(p.settings||{})}
+        settings:{...b.settings,...(p.settings||{})},
+        claimedTourneys:Array.isArray(p.claimedTourneys)?p.claimedTourneys:[]
       };
     }catch{ return cloneDef(); }
   }
@@ -436,7 +446,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   function toast(msg){
     const el = document.getElementById("toast");
     el.textContent = msg; el.style.display = "block";
-    clearTimeout(toastTimer); toastTimer = setTimeout(()=> el.style.display = "none", 2000);
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=> el.style.display = "none", 2200);
   }
 
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -471,15 +481,20 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   }
   window.addEventListener("resize", resize);
 
-  let running=false, paused=false, twoPlayer=false, frame=0, score=0, runCoins=0, runChests=0, runMystery=0, lives=3, stage=1, invuln=0, spawnCd=55, chaser=20;
+  let running=false, paused=false, twoPlayer=false, tourneyMode=false;
+  let frame=0, score=0, runCoins=0, runChests=0, runMystery=0, lives=3, stage=1, invuln=0, spawnCd=55, chaser=20;
   let activeMagnet=0, activeShield=0, activeDouble=0, bossActive=false, bossHp=100;
+  let danceTimer=0, previewDancing=false;
   const lanes = [-1, 0, 1];
   const p1 = { lane:1, laneX:0, y:0, vy:0, grounded:true, slide:0, phase:0 };
   const p2 = { lane:0, laneX:-1, y:0, vy:0, grounded:true, slide:0, phase:0 };
-  let obstacles=[], coins=[], chests=[], portals=[], weatherPts=[], festivalPts=[];
+  let obstacles=[], coins=[], chests=[], portals=[], weatherPts=[], festivalPts=[], bubbles=[];
 
   function getZone(){ return STORY_ZONES[(stage - 1) % STORY_ZONES.length]; }
   function getWeather(){
+    const z = getZone();
+    if(z.type==="city_night") return "night";
+    if(z.type==="snow_mt") return "snow";
     const pref = state.settings.weather;
     if(pref && pref !== "auto") return pref;
     if(state.settings.season === "winter") return "snow";
@@ -490,7 +505,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   function speedMult(){
     const base = state.settings.speedMode === "fast" ? 1.25 : state.settings.speedMode === "normal" ? 1.0 : 0.78;
     const g = state.equipped.gear;
-    const bonus = (g==="gear_jetpack"||g==="gear_carpet") ? 0.3 : (g==="gear_moto"||g==="gear_board") ? 0.2 : g==="gear_horse" ? 0.16 : 0;
+    const bonus = (g==="gear_heli"||g==="gear_jetpack"||g==="gear_carpet") ? 0.34 : (g==="gear_snowmobile"||g==="gear_moto"||g==="gear_board") ? 0.24 : g==="gear_horse" ? 0.16 : 0;
     return base + bonus + Math.min(1.5, (stage - 1) * 0.08);
   }
   function lerp(a,b,t){ return a + (b - a) * t; }
@@ -512,22 +527,31 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     });
   }
 
-  function startGame(is2P=false){
-    twoPlayer = is2P;
+  function triggerDance(){
+    if(!running||paused) return;
+    danceTimer = 140; score += 25;
+    tone(520,.1,"triangle"); setTimeout(()=>tone(660,.1,"triangle"),110);
+    toast("💃 هەڵپەڕکێی کوردی! +25 خاڵ");
+  }
+
+  function startGame(is2P=false, isTourney=false){
+    twoPlayer = is2P; tourneyMode = isTourney;
     const n = document.getElementById("playerNameInput").value.trim();
     if(n) state.name = n;
     saveState();
     hidePanels();
     running = true; paused = false; frame = 0; score = 0; runCoins = 0; runChests = 0; runMystery = 0;
-    lives = 3; stage = 1; invuln = 0; spawnCd = 58; chaser = 20;
+    lives = 3; stage = 1; invuln = 0; spawnCd = 58; chaser = 20; danceTimer = 0;
     activeMagnet = 0; activeShield = 0; activeDouble = 0; bossActive = false; bossHp = 100;
     obstacles = []; coins = []; chests = []; portals = [];
     weatherPts = Array.from({length:60}, ()=>({ x:Math.random()*W, y:Math.random()*H, s:1+Math.random()*2.5 }));
     festivalPts = Array.from({length:18}, ()=>({ x:Math.random()*W, y:Math.random()*horizonY, s:2+Math.random()*3 }));
+    bubbles = Array.from({length:26}, ()=>({ x:Math.random()*W, y:Math.random()*H, r:3+Math.random()*7, v:1+Math.random()*2 }));
     p1.lane = 1; p1.laneX = 0; p1.y = 0; p1.vy = 0; p1.grounded = true; p1.slide = 0;
     p2.lane = 0; p2.laneX = -1; p2.y = 0; p2.vy = 0; p2.grounded = true; p2.slide = 0;
     document.getElementById("hud").style.display = "flex";
     updateTouch(); renderPowerButtons(); syncHUD(); startBGM();
+    if(tourneyMode) toast("🏆 پاڵەوانیەتی دەستیپێکرد!");
   }
 
   function endGame(){
@@ -538,7 +562,18 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     if(stage >= 4) state.medals++;
     state.chests += runChests;
     state.mystery += runMystery;
-    state.leaderboard.push({ name:state.name + (twoPlayer?" (2P)":""), score:Math.floor(score), stage, coins:runCoins });
+
+    // Check tournament rewards
+    TOURNEY_TIERS.forEach(t=>{
+      if(score >= t.targetScore && !state.claimedTourneys.includes(t.id)){
+        state.claimedTourneys.push(t.id);
+        state.coins += t.rewardCoins;
+        state.medals += 1;
+        toast(`${t.medal} خەڵاتی ${t.name}: +${t.rewardCoins} 🪙`);
+      }
+    });
+
+    state.leaderboard.push({ name:state.name + (twoPlayer?" (2P)":tourneyMode?" (🏆)":""), score:Math.floor(score), stage, coins:runCoins });
     state.leaderboard.sort((a,b)=>b.score-a.score); state.leaderboard = state.leaderboard.slice(0,10);
     saveState();
     document.getElementById("hud").style.display = "none";
@@ -554,7 +589,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   }
 
   function moveLane(pl, d){ if(!running||paused) return; pl.lane = Math.max(0, Math.min(2, pl.lane+d)); tone(260,.05); }
-  function jump(pl){ if(!running||paused) return; if(pl.grounded){ pl.vy=-13.5; pl.grounded=false; pl.slide=0; tone(460,.11,"triangle"); } }
+  function jump(pl){ if(!running||paused) return; if(pl.grounded){ pl.vy=-14; pl.grounded=false; pl.slide=0; tone(460,.11,"triangle"); } }
   function slide(pl){ if(!running||paused) return; if(!pl.grounded) pl.vy=Math.max(pl.vy,9); pl.slide=32; tone(190,.1,"sawtooth",.04); }
 
   window.addEventListener("keydown", e=>{
@@ -563,6 +598,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     else if(e.code==="ArrowRight") moveLane(p1,1);
     else if(e.code==="ArrowUp"||e.code==="Space"){ e.preventDefault(); jump(p1); }
     else if(e.code==="ArrowDown") slide(p1);
+    else if(e.code==="KeyE") triggerDance();
     else if(e.code==="KeyA") moveLane(twoPlayer?p2:p1,-1);
     else if(e.code==="KeyD") moveLane(twoPlayer?p2:p1,1);
     else if(e.code==="KeyW") jump(twoPlayer?p2:p1);
@@ -580,7 +616,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   }, {passive:true});
 
   function bind(id,fn){ document.getElementById(id).addEventListener("pointerdown", e=>{ e.preventDefault(); fn(); }); }
-  bind("btnLeft",()=>moveLane(p1,-1)); bind("btnRight",()=>moveLane(p1,1)); bind("btnJump",()=>jump(p1)); bind("btnSlide",()=>slide(p1));
+  bind("btnLeft",()=>moveLane(p1,-1)); bind("btnRight",()=>moveLane(p1,1)); bind("btnJump",()=>jump(p1)); bind("btnSlide",()=>slide(p1)); bind("btnDance",triggerDance);
 
   function updateTouch(){
     const el = document.getElementById("controls");
@@ -617,16 +653,39 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   function drawScene(){
     const z = getZone(), w = getWeather();
     const sky = ctx.createLinearGradient(0,0,0,horizonY);
-    if(w==="night"){ sky.addColorStop(0,"#07111d"); sky.addColorStop(1,"#1e354d"); }
+    if(w==="night"){ sky.addColorStop(0,"#040814"); sky.addColorStop(1,"#152847"); }
     else if(w==="storm"){ sky.addColorStop(0,"#1b232b"); sky.addColorStop(1,"#485663"); }
     else{ sky.addColorStop(0,z.skyTop); sky.addColorStop(1,z.skyBot); }
     ctx.fillStyle = sky; ctx.fillRect(0,0,W,horizonY+4);
 
-    ctx.fillStyle = w==="night"?"#12202b":(state.settings.season==="winter"?"#d6e4eb":"#29473a");
+    // Mountains
+    ctx.fillStyle = w==="night"?"#0f1b2b":(z.type==="snow_mt"||state.settings.season==="winter"?"#d6e4eb":"#29473a");
     ctx.beginPath(); ctx.moveTo(0,horizonY);
-    for(let x=0;x<=W+150;x+=150){ ctx.lineTo(x+75,horizonY-58); ctx.lineTo(x+150,horizonY); }
+    for(let x=0;x<=W+150;x+=150){ ctx.lineTo(x+75,horizonY-62); ctx.lineTo(x+150,horizonY); }
     ctx.fill();
 
+    // Historical Citadel silhouette
+    if(z.type==="citadel"){
+      ctx.fillStyle="#59422f";
+      ctx.fillRect(W*0.28, horizonY-58, W*0.44, 58);
+      for(let bx=W*0.28; bx<W*0.72; bx+=28){ ctx.fillRect(bx, horizonY-70, 14, 14); }
+    }
+
+    // Night City Skyline with glowing lights
+    if(z.type==="city_night" || w==="night"){
+      for(let bx=10; bx<W; bx+=54){
+        const bh = 42 + ((bx*13)%68);
+        ctx.fillStyle="#0b1524"; ctx.fillRect(bx, horizonY-bh, 42, bh);
+        ctx.fillStyle="rgba(253,224,71,.78)";
+        for(let wy=horizonY-bh+8; wy<horizonY-8; wy+=12){
+          for(let wx=bx+6; wx<bx+34; wx+=10){
+            if(((wx+wy)%3)!==0) ctx.fillRect(wx, wy, 5, 6);
+          }
+        }
+      }
+    }
+
+    // Nowruz / Eid lights
     if(state.settings.season==="nowruz" || state.settings.season==="eid"){
       festivalPts.forEach((fp,idx)=>{
         ctx.fillStyle = idx%2===0?"#ff9f1c":"#ff3e4d";
@@ -649,6 +708,13 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
       }
     }
 
+    // Underwater bubbles
+    if(z.type==="underwater"){
+      ctx.strokeStyle="rgba(165,243,252,.65)"; ctx.lineWidth=1.5;
+      bubbles.forEach(bb=>{ ctx.beginPath(); ctx.arc(bb.x, bb.y, bb.r, 0, Math.PI*2); ctx.stroke(); });
+    }
+
+    // Weather particles
     if(w==="rain"||w==="snow"||w==="storm"){
       ctx.strokeStyle = w==="snow"?"rgba(255,255,255,.88)":"rgba(180,220,255,.65)";
       ctx.lineWidth = w==="snow"?3:1.5;
@@ -659,6 +725,20 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
         ctx.stroke();
       });
     }
+
+    // Legendary Dragon silhouette in Boss/Dragon stage
+    if(bossActive || z.type==="dragon"){
+      const dx = W*0.5 + Math.sin(frame*0.03)*W*0.18;
+      const dy = horizonY - 46 + Math.cos(frame*0.05)*14;
+      ctx.save(); ctx.translate(dx, dy);
+      ctx.fillStyle="#b91c1c";
+      ctx.beginPath(); ctx.ellipse(0,0,46,20,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="#f97316";
+      ctx.beginPath(); ctx.moveTo(-20,-10); ctx.lineTo(-78,-36); ctx.lineTo(-42,6); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(20,-10); ctx.lineTo(78,-36); ctx.lineTo(42,6); ctx.fill();
+      ctx.fillStyle="#fde047"; ctx.beginPath(); ctx.arc(-10,-4,4,0,Math.PI*2); ctx.arc(10,-4,4,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
   }
 
   function drawObstacle(o){
@@ -666,15 +746,18 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     ctx.save(); ctx.translate(pr.x,pr.y);
     if(o.kind==="train"){ ctx.fillStyle="#8f2d38"; ctx.fillRect(-w*0.5,-78*s,w,78*s); ctx.fillStyle="#e2b44b"; ctx.fillRect(-w*0.5,-66*s,w,10*s); }
     else if(o.kind==="car"){ ctx.fillStyle="#2b6cb0"; ctx.fillRect(-w*0.48,-46*s,w*0.96,46*s); ctx.fillStyle="#bee3f8"; ctx.fillRect(-w*0.35,-38*s,w*0.7,14*s); }
+    else if(o.kind==="parkour"){
+      ctx.fillStyle="#475569"; ctx.fillRect(-w*0.5,-64*s,w,64*s);
+      ctx.fillStyle="#fbbf24"; ctx.fillRect(-w*0.5,-64*s,w,8*s);
+    }
     else if(o.kind==="barrier"){ ctx.fillStyle="#7a352a"; ctx.fillRect(-w*0.5,-42*s,w,42*s); }
     else{ ctx.fillStyle="#3a454f"; ctx.fillRect(-w*0.5,-96*s,w*0.18,96*s); ctx.fillRect(w*0.32,-96*s,w*0.18,96*s); ctx.fillStyle="#e2b44b"; ctx.fillRect(-w*0.55,-96*s,w*1.1,26*s); }
     ctx.restore();
   }
 
-  // 3D Realistic Humanoid Renderer (used both in-game rear-3D and in studio preview)
   function drawRealisticHumanoid(targetCtx, opts){
     const {
-      x, y, scale=1, phase=0, slide=0, jumping=false,
+      x, y, scale=1, phase=0, slide=0, jumping=false, dancing=false,
       gender="male", custom=state.custom, equipped=state.equipped,
       gearColor=state.gearColor, isSecond=false, frontView=false
     } = opts;
@@ -695,22 +778,29 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     const pantsCol = isSecond ? "#1a202c" : pants.color;
 
     const stride = jumping ? 0.35 : Math.sin(phase);
-    const bob = jumping ? -4 : Math.abs(Math.cos(phase)) * 3.5;
+    const danceSway = dancing ? Math.sin(phase * 1.8) * 10 : 0;
+    const bob = jumping ? -4 : dancing ? Math.abs(Math.sin(phase*2)) * 8 : Math.abs(Math.cos(phase)) * 3.5;
 
     targetCtx.save();
-    targetCtx.translate(x, y - bob * scale);
+    targetCtx.translate(x + danceSway, y - bob * scale);
     targetCtx.scale(scale, scale);
 
-    // Contact shadow
     targetCtx.fillStyle = "rgba(0,0,0,.42)";
-    targetCtx.beginPath();
-    targetCtx.ellipse(0, 38, 24 * buildScale, 7, 0, 0, Math.PI * 2);
-    targetCtx.fill();
+    targetCtx.beginPath(); targetCtx.ellipse(0, 38, 24*buildScale, 7, 0, 0, Math.PI*2); targetCtx.fill();
 
     // Gear beneath
     if(!isSecond){
       const g = equipped.gear;
-      if(g==="gear_moto"){
+      if(g==="gear_heli"){
+        targetCtx.fillStyle = gearColor;
+        targetCtx.beginPath(); targetCtx.ellipse(0, 14, 34, 14, 0, 0, Math.PI*2); targetCtx.fill();
+        targetCtx.strokeStyle="#e2e8f0"; targetCtx.lineWidth=4;
+        targetCtx.beginPath(); targetCtx.moveTo(-48*Math.cos(frame*0.6), -98); targetCtx.lineTo(48*Math.cos(frame*0.6), -98); targetCtx.stroke();
+        targetCtx.fillRect(-3, -98, 6, 30);
+      } else if(g==="gear_snowmobile"){
+        targetCtx.fillStyle = gearColor; targetCtx.fillRect(-30, 20, 60, 14);
+        targetCtx.fillStyle = "#e0f2fe"; targetCtx.fillRect(-34, 32, 22, 6); targetCtx.fillRect(12, 32, 22, 6);
+      } else if(g==="gear_moto"){
         targetCtx.fillStyle = gearColor; targetCtx.fillRect(-26, 20, 52, 13);
         targetCtx.fillStyle = "#111"; targetCtx.beginPath(); targetCtx.arc(-20,34,10,0,Math.PI*2); targetCtx.arc(20,34,10,0,Math.PI*2); targetCtx.fill();
       } else if(g==="gear_bike"){
@@ -732,121 +822,76 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
       targetCtx.scale(1.12, 0.62);
     }
 
-    // Legs (articulated 3D-shaded segments)
     const legSwingL = stride * 14;
     const legSwingR = -stride * 14;
     for(const [side, swing] of [[-1, legSwingL], [1, legSwingR]]){
       const lx = side * 9 * buildScale;
       const gradL = targetCtx.createLinearGradient(lx-8, -4, lx+8, 34);
-      gradL.addColorStop(0, shade(pantsCol, 18));
-      gradL.addColorStop(1, shade(pantsCol, -28));
+      gradL.addColorStop(0, shade(pantsCol, 18)); gradL.addColorStop(1, shade(pantsCol, -28));
       targetCtx.fillStyle = gradL;
-      targetCtx.beginPath();
-      targetCtx.roundRect(lx - 7.5*buildScale, -4 + swing*0.35, 15*buildScale, 34, 6);
-      targetCtx.fill();
-
-      // Shoe
+      targetCtx.beginPath(); targetCtx.roundRect(lx - 7.5*buildScale, -4 + swing*0.35, 15*buildScale, 34, 6); targetCtx.fill();
       targetCtx.fillStyle = shoes.color;
-      targetCtx.beginPath();
-      targetCtx.roundRect(lx - 8.5*buildScale, 27 + swing*0.45, 17*buildScale, 10, 4);
-      targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.roundRect(lx - 8.5*buildScale, 27 + swing*0.45, 17*buildScale, 10, 4); targetCtx.fill();
     }
 
-    // Torso (Kurdish shirt with 3D shading)
     const torsoW = (gender==="female" ? 30 : 36) * buildScale;
     const torsoGrad = targetCtx.createLinearGradient(-torsoW/2, -52, torsoW/2, -2);
-    torsoGrad.addColorStop(0, shade(shirtCol, 28));
-    torsoGrad.addColorStop(0.55, shirtCol);
-    torsoGrad.addColorStop(1, shade(shirtCol, -36));
+    torsoGrad.addColorStop(0, shade(shirtCol, 28)); torsoGrad.addColorStop(0.55, shirtCol); torsoGrad.addColorStop(1, shade(shirtCol, -36));
     targetCtx.fillStyle = torsoGrad;
-    targetCtx.beginPath();
-    targetCtx.roundRect(-torsoW/2, -52, torsoW, 50, [12, 12, 6, 6]);
-    targetCtx.fill();
+    targetCtx.beginPath(); targetCtx.roundRect(-torsoW/2, -52, torsoW, 50, [12, 12, 6, 6]); targetCtx.fill();
 
-    // Belt / Sash
     targetCtx.fillStyle = belt.color;
     targetCtx.fillRect(-torsoW/2 - 1, -14, torsoW + 2, 8);
 
-    // Arms (natural swing)
+    // Arms (raised in Kurdish Halparke dance when dancing)
     for(const [side, swing] of [[-1, -legSwingL*0.75], [1, -legSwingR*0.75]]){
       const ax = side * (torsoW/2 + 4);
+      const ay = dancing ? -62 + Math.sin(phase*2 + side)*8 : -48 + swing*0.3;
       targetCtx.fillStyle = shade(shirtCol, -12);
-      targetCtx.beginPath();
-      targetCtx.roundRect(ax - 5, -48 + swing*0.3, 10, 26, 5);
-      targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.roundRect(ax - 5, ay, 10, 26, 5); targetCtx.fill();
       targetCtx.fillStyle = skin;
-      targetCtx.beginPath();
-      targetCtx.arc(ax, -20 + swing*0.35, 5.2, 0, Math.PI*2);
-      targetCtx.fill();
+      targetCtx.beginPath(); targetCtx.arc(ax, dancing ? ay : -20 + swing*0.35, 5.2, 0, Math.PI*2); targetCtx.fill();
     }
 
-    // Neck
-    targetCtx.fillStyle = skinDark;
-    targetCtx.fillRect(-6, -61, 12, 12);
+    targetCtx.fillStyle = skinDark; targetCtx.fillRect(-6, -61, 12, 12);
 
-    // Head (realistic proportions: oval / chiseled / soft)
     const headW = custom.faceShape==="chiseled" ? 15.5 : custom.faceShape==="soft" ? 15 : 14.5;
-    const headH = 18.5;
     const headGrad = targetCtx.createRadialGradient(-4, -76, 2, 0, -72, 20);
-    headGrad.addColorStop(0, skinLight);
-    headGrad.addColorStop(0.65, skin);
-    headGrad.addColorStop(1, skinDark);
+    headGrad.addColorStop(0, skinLight); headGrad.addColorStop(0.65, skin); headGrad.addColorStop(1, skinDark);
     targetCtx.fillStyle = headGrad;
-    targetCtx.beginPath();
-    targetCtx.ellipse(0, -73, headW, headH, 0, 0, Math.PI * 2);
-    targetCtx.fill();
+    targetCtx.beginPath(); targetCtx.ellipse(0, -73, headW, 18.5, 0, 0, Math.PI*2); targetCtx.fill();
 
-    // Realistic face details in studio preview (and subtle rear/side cue in game)
     if(frontView){
-      // Eyes with iris & catchlight
       for(const ex of [-5.8, 5.8]){
-        targetCtx.fillStyle = "#f4f6f8";
-        targetCtx.beginPath(); targetCtx.ellipse(ex, -74, 3.2, 1.8, 0, 0, Math.PI*2); targetCtx.fill();
-        targetCtx.fillStyle = custom.eyeColor;
-        targetCtx.beginPath(); targetCtx.arc(ex, -74, 1.7, 0, Math.PI*2); targetCtx.fill();
-        targetCtx.fillStyle = "#fff";
-        targetCtx.beginPath(); targetCtx.arc(ex+0.5, -74.5, 0.55, 0, Math.PI*2); targetCtx.fill();
-        // Eyebrow
+        targetCtx.fillStyle = "#f4f6f8"; targetCtx.beginPath(); targetCtx.ellipse(ex, -74, 3.2, 1.8, 0, 0, Math.PI*2); targetCtx.fill();
+        targetCtx.fillStyle = custom.eyeColor; targetCtx.beginPath(); targetCtx.arc(ex, -74, 1.7, 0, Math.PI*2); targetCtx.fill();
+        targetCtx.fillStyle = "#fff"; targetCtx.beginPath(); targetCtx.arc(ex+0.5, -74.5, 0.55, 0, Math.PI*2); targetCtx.fill();
         targetCtx.strokeStyle = hairCol; targetCtx.lineWidth = 1.6;
         targetCtx.beginPath(); targetCtx.moveTo(ex-3.2, -77.5); targetCtx.lineTo(ex+3.2, -78); targetCtx.stroke();
       }
-      // Nose bridge
       targetCtx.strokeStyle = skinDark; targetCtx.lineWidth = 1.4;
       targetCtx.beginPath(); targetCtx.moveTo(0, -75); targetCtx.lineTo(-1.2, -69.5); targetCtx.lineTo(1.8, -69); targetCtx.stroke();
-      // Mouth
       targetCtx.strokeStyle = shade(skin, -45); targetCtx.lineWidth = 1.5;
       targetCtx.beginPath(); targetCtx.moveTo(-4, -64.5); targetCtx.quadraticCurveTo(0, -63, 4, -64.5); targetCtx.stroke();
 
       if(gender==="male"){
         if(custom.mustacheStyle!=="none"){
-          targetCtx.fillStyle = hairCol;
-          targetCtx.globalAlpha = custom.mustacheStyle==="thick" ? 0.9 : 0.5;
-          targetCtx.fillRect(-6.5, -67.8, 13, custom.mustacheStyle==="thick"?3.4:2);
-          targetCtx.globalAlpha = 1;
+          targetCtx.fillStyle = hairCol; targetCtx.globalAlpha = custom.mustacheStyle==="thick" ? 0.9 : 0.5;
+          targetCtx.fillRect(-6.5, -67.8, 13, custom.mustacheStyle==="thick"?3.4:2); targetCtx.globalAlpha = 1;
         }
         if(custom.beardStyle!=="none"){
-          targetCtx.fillStyle = hairCol;
-          targetCtx.globalAlpha = custom.beardStyle==="full" ? 0.78 : 0.34;
-          targetCtx.beginPath(); targetCtx.arc(0, -66, headW*0.86, 0.15, Math.PI-0.15); targetCtx.fill();
-          targetCtx.globalAlpha = 1;
+          targetCtx.fillStyle = hairCol; targetCtx.globalAlpha = custom.beardStyle==="full" ? 0.78 : 0.34;
+          targetCtx.beginPath(); targetCtx.arc(0, -66, headW*0.86, 0.15, Math.PI-0.15); targetCtx.fill(); targetCtx.globalAlpha = 1;
         }
       }
     }
 
-    // Natural Hair
     targetCtx.fillStyle = hairCol;
-    if(custom.hairStyle==="long_flow"){
-      targetCtx.beginPath(); targetCtx.roundRect(-headW-2, -88, (headW+2)*2, 42, 12); targetCtx.fill();
-    } else if(custom.hairStyle==="bun_tie"){
-      targetCtx.beginPath(); targetCtx.arc(0, -76, headW+1, Math.PI, Math.PI*2); targetCtx.fill();
-      targetCtx.beginPath(); targetCtx.arc(0, -74, 7.5, 0, Math.PI*2); targetCtx.fill();
-    } else if(custom.hairStyle==="layered_wave"){
-      targetCtx.beginPath(); targetCtx.ellipse(0, -82, headW+2.5, 11, 0, Math.PI, Math.PI*2); targetCtx.fill();
-    } else {
-      targetCtx.beginPath(); targetCtx.arc(0, -77, headW, Math.PI*1.05, Math.PI*1.95); targetCtx.fill();
-    }
+    if(custom.hairStyle==="long_flow"){ targetCtx.beginPath(); targetCtx.roundRect(-headW-2, -88, (headW+2)*2, 42, 12); targetCtx.fill(); }
+    else if(custom.hairStyle==="bun_tie"){ targetCtx.beginPath(); targetCtx.arc(0, -76, headW+1, Math.PI, Math.PI*2); targetCtx.fill(); targetCtx.beginPath(); targetCtx.arc(0, -74, 7.5, 0, Math.PI*2); targetCtx.fill(); }
+    else if(custom.hairStyle==="layered_wave"){ targetCtx.beginPath(); targetCtx.ellipse(0, -82, headW+2.5, 11, 0, Math.PI, Math.PI*2); targetCtx.fill(); }
+    else{ targetCtx.beginPath(); targetCtx.arc(0, -77, headW, Math.PI*1.05, Math.PI*1.95); targetCtx.fill(); }
 
-    // Kurdish Headwear (Jamane / Scarf)
     if(equipped.head !== "head_1" || gset){
       targetCtx.fillStyle = headGear.color;
       targetCtx.beginPath(); targetCtx.arc(0, -78, headW+1.5, Math.PI, Math.PI*2); targetCtx.fill();
@@ -864,7 +909,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     pctx.fillStyle = bg; pctx.fillRect(0,0,prevCanvas.width,prevCanvas.height);
     drawRealisticHumanoid(pctx, {
       x: prevCanvas.width/2, y: prevCanvas.height - 52,
-      scale: 2.35, phase: frame * 0.08,
+      scale: 2.3, phase: frame * 0.1, dancing: previewDancing,
       gender: state.gender, custom: state.custom, equipped: state.equipped,
       gearColor: state.gearColor, frontView: true
     });
@@ -875,7 +920,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     const pr = proj(0.05, pl.laneX);
     if(!isSecond && invuln>0 && Math.floor(invuln/4)%2===0) return;
     const g = state.equipped.gear;
-    const flyLift = (g==="gear_jetpack"||g==="gear_carpet") ? -38 : 0;
+    const flyLift = (g==="gear_heli"||g==="gear_jetpack"||g==="gear_carpet") ? -42 : 0;
 
     if(activeShield>0 && !isSecond){
       ctx.strokeStyle="#5eead4"; ctx.lineWidth=3;
@@ -885,27 +930,30 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     drawRealisticHumanoid(ctx, {
       x: pr.x, y: groundY - 40 + pl.y + flyLift,
       scale: 1.15, phase: pl.phase, slide: pl.slide, jumping: !pl.grounded,
+      dancing: !isSecond && danceTimer > 0,
       gender: isSecond ? "female" : state.gender,
       custom: state.custom, equipped: state.equipped,
       gearColor: state.gearColor, isSecond, frontView: false
     });
 
     if(!isSecond && state.equipped.pet !== "pet_none"){
-      ctx.fillStyle = state.equipped.pet==="pet_eagle"?"#f5e8c8":state.equipped.pet==="pet_wolf"?"#cbd5e0":"#f6ad55";
-      ctx.beginPath(); ctx.arc(pr.x - 46, groundY - (state.equipped.pet==="pet_eagle"?86:24), 10, 0, Math.PI*2); ctx.fill();
+      const pCol = state.equipped.pet==="pet_eagle"?"#f5e8c8":state.equipped.pet==="pet_wolf"?"#cbd5e0":state.equipped.pet==="pet_horse"?"#8c5230":"#f6ad55";
+      ctx.fillStyle = pCol;
+      ctx.beginPath(); ctx.arc(pr.x - 48, groundY - (state.equipped.pet==="pet_eagle"?86:26), state.equipped.pet==="pet_horse"?14:10, 0, Math.PI*2); ctx.fill();
     }
   }
 
   function update(){
-    frame++; const m=speedMult(); score+=0.24*m; stage=Math.min(20,1+Math.floor(score/450));
+    frame++; const m=speedMult(); score+=0.25*m; stage=Math.min(20,1+Math.floor(score/450));
     updateQuests("score", score);
-    if(activeMagnet>0) activeMagnet--; if(activeShield>0) activeShield--; if(activeDouble>0) activeDouble--;
+    if(activeMagnet>0) activeMagnet--; if(activeShield>0) activeShield--; if(activeDouble>0) activeDouble--; if(danceTimer>0) danceTimer--;
 
-    if(stage % 4 === 0 && !bossActive){ bossActive = true; bossHp = 100; toast("👑 قۆناغی سەرکردە دەستیپێکرد!"); }
-    if(bossActive){ bossHp -= 0.16 * m; if(bossHp <= 0){ bossActive = false; runChests++; score += 200; toast("سەرکردە تێکشکا! +200 خاڵ"); } }
+    if(stage % 4 === 0 && !bossActive){ bossActive = true; bossHp = 100; toast("🐉 ڕووبەڕووبوونەوەی ئەژدیها و سەرکردە!"); }
+    if(bossActive){ bossHp -= 0.16 * m; if(bossHp <= 0){ bossActive = false; runChests++; score += 250; toast("ئەژدیها تێکشکا! +250 خاڵ"); } }
 
     const w = getWeather(), wind = w==="storm"?-5.5:w==="snow"?-0.8:-1.5;
     weatherPts.forEach(p=>{ p.x+=wind; p.y+=(w==="snow"?1.8:8.5); if(p.y>H){ p.y=-10; p.x=Math.random()*W; } if(p.x<0) p.x=W; });
+    bubbles.forEach(bb=>{ bb.y -= bb.v; if(bb.y<horizonY){ bb.y=H+10; bb.x=Math.random()*W; } });
 
     [p1, ...(twoPlayer?[p2]:[])].forEach(pl=>{
       if(!pl.grounded){ pl.y+=pl.vy; pl.vy+=0.7; if(pl.y>=0){ pl.y=0; pl.vy=0; pl.grounded=true; } }
@@ -917,22 +965,25 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     spawnCd-=m;
     if(spawnCd<=0){
       const lane=Math.floor(Math.random()*3), r=Math.random();
-      const kind = r<0.25?"train":r<0.5?"car":r<0.75?"barrier":"arch";
+      const kind = r<0.2?"train":r<0.4?"car":r<0.6?"parkour":r<0.8?"barrier":"arch";
       obstacles.push({lane,z:1,kind,hit:false});
-      for(let i=0;i<3;i++) coins.push({lane,z:1.08+i*0.08,air:kind==="arch"&&i===1,taken:false});
-      if(Math.random()<0.25) chests.push({lane:(lane+1)%3,z:1.25,taken:false});
-      if(Math.random()<0.12) portals.push({lane:(lane+2)%3,z:1.4,taken:false});
+      for(let i=0;i<3;i++) coins.push({lane,z:1.08+i*0.08,air:(kind==="arch"||kind==="parkour")&&i===1,taken:false});
+      if(Math.random()<0.28) chests.push({lane:(lane+1)%3,z:1.25,taken:false});
+      if(Math.random()<0.14) portals.push({lane:(lane+2)%3,z:1.4,taken:false});
       spawnCd=Math.max(36,72-stage*2.5);
     }
 
     const dz=0.012*m;
-    const isFlying = (state.equipped.gear==="gear_jetpack"||state.equipped.gear==="gear_carpet");
+    const isFlying = (state.equipped.gear==="gear_heli"||state.equipped.gear==="gear_jetpack"||state.equipped.gear==="gear_carpet");
     obstacles.forEach(o=>{
       o.z-=dz;
-      if(!o.hit && !isFlying && o.z<0.14 && o.z>0.01 && o.lane===p1.lane && (o.kind==="arch"?p1.slide<=0:p1.y>-42)){
-        o.hit=true;
-        if(activeShield>0){ activeShield=0; toast("قەڵغان تۆی پاراست!"); }
-        else{ lives--; invuln=60; chaser=Math.min(100,chaser+22); tone(130,.2,"sawtooth",.09); if(lives<=0) endGame(); }
+      if(!o.hit && !isFlying && o.z<0.14 && o.z>0.01 && o.lane===p1.lane){
+        if(o.kind==="parkour" && p1.y < -28){ o.hit=true; score+=40; toast("🤸 پارکور! +40 خاڵ"); }
+        else if(o.kind==="arch" ? p1.slide<=0 : p1.y>-42){
+          o.hit=true;
+          if(activeShield>0){ activeShield=0; toast("قەڵغان تۆی پاراست!"); }
+          else{ lives--; invuln=60; chaser=Math.min(100,chaser+22); tone(130,.2,"sawtooth",.09); if(lives<=0) endGame(); }
+        }
       }
     });
     coins.forEach(c=>{
@@ -995,7 +1046,17 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   }
 
   let activeCat="all", retPanel="menuPanel";
-  function hidePanels(){ ["menuPanel","shopPanel","questPanel","charPanel","lbPanel","settingsPanel","pausePanel","overPanel"].forEach(id=>document.getElementById(id).style.display="none"); }
+  function hidePanels(){ ["menuPanel","tourneyPanel","shopPanel","questPanel","charPanel","lbPanel","settingsPanel","pausePanel","overPanel"].forEach(id=>document.getElementById(id).style.display="none"); }
+
+  function renderTourney(){
+    const el=document.getElementById("tourneyList"); el.innerHTML="";
+    TOURNEY_TIERS.forEach(t=>{
+      const won=state.claimedTourneys.includes(t.id);
+      const div=document.createElement("div"); div.className="quest-item";
+      div.innerHTML=`<div><b>${t.medal} ${t.name}</b><div style="font-size:11.5px;color:#b6cad4">ئامانج: ${t.targetScore} خاڵ — خەڵات: ${t.rewardCoins} 🪙</div></div><div>${won?"✅ بردووتە":"چالاک"}</div>`;
+      el.appendChild(div);
+    });
+  }
 
   function renderShop(){
     document.getElementById("shopCoins").textContent=state.coins;
@@ -1074,7 +1135,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
     document.getElementById("beardStyleSelect").value=state.custom.beardStyle;
     document.getElementById("mustacheStyleSelect").value=state.custom.mustacheStyle;
     document.getElementById("bodyBuildSelect").value=state.custom.bodyBuild;
-    document.getElementById("gearColorPicker").value=state.gearColor||"#b33939";
+    document.getElementById("gearColorPicker").value=state.gearColor||"#15803d";
     document.getElementById("toggleSoundBtn").textContent=state.settings.sound?"چالاک":"کوژاوە";
     document.getElementById("seasonSelect").value=state.settings.season||"summer";
     document.getElementById("weatherSelect").value=state.settings.weather||"auto";
@@ -1093,6 +1154,7 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   document.getElementById("chooseFemale").onclick=()=>setG("female");
   document.getElementById("charMale").onclick=()=>setG("male");
   document.getElementById("charFemale").onclick=()=>setG("female");
+  document.getElementById("btnPreviewDance").onclick=()=>{ previewDancing=!previewDancing; };
   document.getElementById("skinToneInput").oninput=e=>{ state.custom.skinTone=e.target.value; saveState(); renderPreview(); };
   document.getElementById("faceShapeSelect").onchange=e=>{ state.custom.faceShape=e.target.value; saveState(); renderPreview(); };
   document.getElementById("eyeColorSelect").onchange=e=>{ state.custom.eyeColor=e.target.value; saveState(); renderPreview(); };
@@ -1103,8 +1165,12 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   document.getElementById("bodyBuildSelect").onchange=e=>{ state.custom.bodyBuild=e.target.value; saveState(); renderPreview(); };
   document.getElementById("gearColorPicker").onchange=e=>{ state.gearColor=e.target.value; saveState(); renderPreview(); };
 
-  document.getElementById("btnStart").onclick=()=>startGame(false);
-  document.getElementById("btnStart2P").onclick=()=>startGame(true);
+  document.getElementById("btnStart").onclick=()=>startGame(false,false);
+  document.getElementById("btnStart2P").onclick=()=>startGame(true,false);
+  document.getElementById("btnOpenTourney").onclick=()=>{ hidePanels(); renderTourney(); document.getElementById("tourneyPanel").style.display="flex"; };
+  document.getElementById("btnStartTourney").onclick=()=>startGame(false,true);
+  document.getElementById("btnCloseTourney").onclick=()=>{ hidePanels(); document.getElementById("menuPanel").style.display="flex"; };
+  document.getElementById("btnDanceHud").onclick=triggerDance;
   document.getElementById("btnOpenShop").onclick=()=>openShop("menuPanel");
   document.getElementById("btnShopHud").onclick=()=>{ paused=true; openShop("pausePanel"); };
   document.getElementById("charToShop").onclick=()=>openShop("charPanel");
@@ -1131,8 +1197,8 @@ button.btn{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weig
   document.getElementById("btnResetAll").onclick=()=>{ localStorage.removeItem(KEY); state=cloneDef(); saveState(); refreshMenus(); toast("داتاکان گەڕێنرانەوە"); };
   document.getElementById("btnPauseHud").onclick=togglePause;
   document.getElementById("btnResume").onclick=togglePause;
-  document.getElementById("btnRestartPause").onclick=()=>startGame(twoPlayer);
-  document.getElementById("btnPlayAgain").onclick=()=>startGame(twoPlayer);
+  document.getElementById("btnRestartPause").onclick=()=>startGame(twoPlayer,tourneyMode);
+  document.getElementById("btnPlayAgain").onclick=()=>startGame(twoPlayer,tourneyMode);
   document.getElementById("btnExitMenu").onclick=()=>{ running=false; paused=false; stopBGM(); hidePanels(); refreshMenus(); document.getElementById("menuPanel").style.display="flex"; };
   document.getElementById("btnOverMenu").onclick=()=>{ hidePanels(); refreshMenus(); document.getElementById("menuPanel").style.display="flex"; };
 
