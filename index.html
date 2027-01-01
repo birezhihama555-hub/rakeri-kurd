@@ -60,7 +60,6 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     <div class="hud-row">
       <div class="chip">🏔️ <span id="hudZone">هەورامان</span></div>
       <div class="chip">🌤️ <span id="hudWeather">ڕۆژ</span></div>
-      <div class="chip">🐎 <span id="hudMount">ڕاکردن</span></div>
       <div class="chip">⚠️ دوژمن: <span id="hudChaser">0%</span></div>
     </div>
   </div>
@@ -87,7 +86,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
 <div class="panel" id="menuPanel">
   <div class="card">
     <h1>ڕاکەری کورد PRO</h1>
-    <p class="sub">RAKARI KURD PRO — هەورامان، زاگرۆس، سواری، کەشوهەوا و ئەرکی ڕۆژانە</p>
+    <p class="sub">RAKARI KURD PRO — ڕاکردنی سێ هێڵی کوردستان</p>
     <input type="text" id="playerNameInput" maxlength="20" placeholder="ناوی یاریزان...">
     <div class="row">
       <button class="choice" id="chooseMale">کوڕی کورد</button>
@@ -115,7 +114,6 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     <p class="sub">دراو: <b id="shopCoins">0</b> 🪙</p>
     <div class="tabs" id="shopTabs">
       <button class="tab active" data-cat="all">هەموو</button>
-      <button class="tab" data-cat="mount">سواری</button>
       <button class="tab" data-cat="shirt">کراس</button>
       <button class="tab" data-cat="pants">شەڕواڵ</button>
       <button class="tab" data-cat="head">جامانە / لەچک</button>
@@ -239,38 +237,27 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
 
 <script>
 (() => {
-  const KEY = "rakari_kurd_pro_full_v1";
+  const KEY = "rakari_kurd_pro_run_only_v1";
   const TODAY = new Date().toISOString().slice(0,10);
 
   const SHOP_ITEMS = [
-    // سواری
-    { id:"mount_none", cat:"mount", name:"ڕاکردنی سادە", price:0, color:"#4c6473", accent:"#82a1b3", speedBonus:0, armor:0 },
-    { id:"mount_bike", cat:"mount", name:"پاسکیلی شاخاوی", price:280, color:"#2d8a75", accent:"#66d4ba", speedBonus:0.14, armor:1 },
-    { id:"mount_moto", cat:"mount", name:"ماتۆڕی کوردستان", price:520, color:"#b33939", accent:"#ff7b7b", speedBonus:0.28, armor:1 },
-    { id:"mount_horse", cat:"mount", name:"ئەسپی ڕەسەنی کوردی", price:760, color:"#6e4226", accent:"#e2b44b", speedBonus:0.22, armor:2 },
-    // کراس
     { id:"shirt_1", cat:"shirt", name:"کراسی کوردی سەوز", price:0, color:"#1d6f5f", accent:"#46c4a6" },
     { id:"shirt_2", cat:"shirt", name:"کراسی شازادەیی نیلی", price:180, color:"#24486e", accent:"#5594d4" },
     { id:"shirt_3", cat:"shirt", name:"کراسی سووری سۆرانی", price:320, color:"#8f2e39", accent:"#dc5c6c" },
     { id:"shirt_4", cat:"shirt", name:"کراسی نەخشێنراوی هەورامان", price:460, color:"#2e6b4e", accent:"#f0c766" },
-    // شەڕواڵ
     { id:"pants_1", cat:"pants", name:"شەڕواڵی ڕەش", price:0, color:"#1e2328", accent:"#454f59" },
     { id:"pants_2", cat:"pants", name:"شەڕواڵی زەیتوونی", price:160, color:"#3d523a", accent:"#6d9168" },
     { id:"pants_3", cat:"pants", name:"شەڕواڵی زاگرۆسی", price:310, color:"#4a3c31", accent:"#9c7d63" },
-    // جامانە / لەچک
     { id:"head_1", cat:"head", name:"سەرپۆشی نەریتی", price:0, color:"#e5dec9", accent:"#a83e2d" },
     { id:"head_2", cat:"head", name:"جامانەی ڕەش و سپی", price:220, color:"#f5f1e8", accent:"#141414" },
     { id:"head_3", cat:"head", name:"لەچکی ئاوریشمی", price:360, color:"#68325d", accent:"#f0c766" },
     { id:"head_4", cat:"head", name:"جامانەی سوور و زێڕ", price:480, color:"#9e2a2b", accent:"#fae096" },
-    // پشتێن
     { id:"belt_1", cat:"belt", name:"پشتێنی زێڕین", price:0, color:"#d4a33a", accent:"#7a5514" },
     { id:"belt_2", cat:"belt", name:"پشتێنی چەرم", price:150, color:"#5c3723", accent:"#c48d54" },
     { id:"belt_3", cat:"belt", name:"پشتێنی زیوی", price:290, color:"#b9c5cf", accent:"#57636e" },
-    // پێڵاو
     { id:"shoes_1", cat:"shoes", name:"پێڵاوی شاخاوی", price:0, color:"#3b281e", accent:"#7c563e" },
     { id:"shoes_2", cat:"shoes", name:"کڵاشی هەورامی", price:260, color:"#ece5d5", accent:"#3a2d24" },
     { id:"shoes_3", cat:"shoes", name:"پێڵاوی میرنشین", price:420, color:"#24292e", accent:"#e2b44b" },
-    // جل‌وبەرگی زێڕین
     { id:"gold_1", cat:"goldset", name:"تاقمی زێڕینی کوردی", price:900, color:"#c99324", accent:"#fff2b8" },
     { id:"gold_2", cat:"goldset", name:"تاقمی زێڕینی زاگرۆس", price:1400, color:"#b07517", accent:"#ffe680" }
   ];
@@ -283,15 +270,15 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
   ];
 
   const DEFAULT_QUESTS = [
-    { id:"q_coins", title:"کۆکردنەوەی 30 دراو لە گەشتدا", target:30, reward:120, claimed:false },
-    { id:"q_score", title:"گەیشتن بە 900 خاڵ", target:900, reward:160, claimed:false },
-    { id:"q_dodge", title:"خۆدزینەوە لە 15 بەربەست", target:15, reward:140, claimed:false }
+    { id:"q_coins", title:"کۆکردنەوەی 30 دراو لە گەشتدا", target:30, reward:120, claimed:false, progress:0 },
+    { id:"q_score", title:"گەیشتن بە 900 خاڵ", target:900, reward:160, claimed:false, progress:0 },
+    { id:"q_dodge", title:"خۆدزینەوە لە 15 بەربەست", target:15, reward:140, claimed:false, progress:0 }
   ];
 
   const DEFAULT_STATE = {
     name:"یاریزان", gender:"male", coins:200, rewards:0, mystery:0,
-    owned:["mount_none","shirt_1","pants_1","head_1","belt_1","shoes_1"],
-    equipped:{ mount:"mount_none", shirt:"shirt_1", pants:"pants_1", head:"head_1", belt:"belt_1", shoes:"shoes_1", goldset:null },
+    owned:["shirt_1","pants_1","head_1","belt_1","shoes_1"],
+    equipped:{ shirt:"shirt_1", pants:"pants_1", head:"head_1", belt:"belt_1", shoes:"shoes_1", goldset:null },
     settings:{ sound:true, speedMode:"calm", touchMode:"auto", weather:"auto" },
     questDate:TODAY,
     quests:JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
@@ -350,12 +337,11 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
   }
   window.addEventListener("resize", resize);
 
-  let running=false, paused=false, frame=0, score=0, runCoins=0, runMystery=0, dodged=0, lives=3, stage=1, invuln=0, spawnCd=55, chaser=25;
+  let running=false, paused=false, frame=0, score=0, runCoins=0, runMystery=0, lives=3, stage=1, invuln=0, spawnCd=55, chaser=25;
   const lanes = [-1, 0, 1];
   const player = { lane:1, laneX:0, y:0, vy:0, grounded:true, slide:0, phase:0 };
-  let obstacles=[], coins=[], mysteryBoxes=[], animals=[], eagle={ x:0.5, y:0.22, dir:1 }, weatherParticles=[];
+  let obstacles=[], coins=[], mysteryBoxes=[], animals=[], eagle={ x:0.5, dir:1 }, weatherParticles=[];
 
-  function getMount(){ return SHOP_ITEMS.find(x=>x.id===state.equipped.mount) || SHOP_ITEMS[0]; }
   function getZone(){ return ZONES[(stage - 1) % ZONES.length]; }
   function getWeather(){
     const pref = state.settings.weather;
@@ -368,8 +354,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
   }
   function speedMult(){
     const base = state.settings.speedMode === "fast" ? 1.25 : state.settings.speedMode === "normal" ? 1.0 : 0.78;
-    const mountBonus = getMount().speedBonus || 0;
-    return base + mountBonus + Math.min(1.5, (stage - 1) * 0.1);
+    return base + Math.min(1.5, (stage - 1) * 0.1);
   }
   function lerp(a,b,t){ return a + (b - a) * t; }
   function getItem(cat){ return SHOP_ITEMS.find(x=>x.id===state.equipped[cat]) || SHOP_ITEMS.find(x=>x.cat===cat); }
@@ -388,9 +373,8 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     if(n) state.name = n;
     saveState();
     hidePanels();
-    running = true; paused = false; frame = 0; score = 0; runCoins = 0; runMystery = 0; dodged = 0;
-    lives = 3 + (getMount().armor || 0);
-    stage = 1; invuln = 0; spawnCd = 60; chaser = 25;
+    running = true; paused = false; frame = 0; score = 0; runCoins = 0; runMystery = 0;
+    lives = 3; stage = 1; invuln = 0; spawnCd = 60; chaser = 25;
     obstacles = []; coins = []; mysteryBoxes = [];
     animals = [
       { lane:0, z:0.85, kind:"fox" },
@@ -474,14 +458,12 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     else{ sky.addColorStop(0,z.skyTop); sky.addColorStop(1,z.skyBot); }
     ctx.fillStyle = sky; ctx.fillRect(0,0,W,horizonY+4);
 
-    // Mountains (Hawraman / Zagros)
     ctx.fillStyle = w==="night"?"#12202b":"#29473a";
     ctx.beginPath(); ctx.moveTo(0,horizonY);
     for(let x=0;x<=W+160;x+=160){ ctx.lineTo(x+80,horizonY-58); ctx.lineTo(x+160,horizonY); }
     ctx.fill();
 
-    // Flying Kurdistan Eagle
-    const ex = (eagle.x * W);
+    const ex = eagle.x * W;
     const ey = horizonY * 0.45 + Math.sin(frame*0.06)*12;
     const wing = Math.sin(frame*0.22)*10;
     ctx.strokeStyle = "#f5e8c8"; ctx.lineWidth = 3;
@@ -502,7 +484,6 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
       }
     }
 
-    // Weather particles
     if(w==="rain"||w==="snow"||w==="storm"){
       ctx.strokeStyle = w==="snow"?"rgba(255,255,255,.85)":"rgba(180,220,255,.65)";
       ctx.lineWidth = w==="snow"?3:1.5;
@@ -572,24 +553,11 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     player.laneX = lerp(player.laneX, lanes[player.lane], 0.24);
     const pr = proj(0.05, player.laneX);
     if(invuln>0 && Math.floor(invuln/4)%2===0) return;
-    const mount = getMount();
     const gset = state.equipped.goldset ? SHOP_ITEMS.find(x=>x.id===state.equipped.goldset) : null;
     const shirt=gset||getItem("shirt"), pants=gset||getItem("pants"), head=gset||getItem("head"), belt=gset||getItem("belt"), shoes=gset||getItem("shoes");
     const sw = Math.sin(player.phase)*13;
 
     ctx.save(); ctx.translate(pr.x, groundY-34+player.y);
-    // Mount base
-    if(mount.id==="mount_horse"){
-      ctx.fillStyle=mount.color; ctx.beginPath(); ctx.ellipse(0,24,34,14,0,0,Math.PI*2); ctx.fill();
-      ctx.fillStyle=mount.accent; ctx.fillRect(-16,12,32,6);
-    }else if(mount.id==="mount_moto"){
-      ctx.fillStyle=mount.color; ctx.fillRect(-24,14,48,14);
-      ctx.fillStyle="#111"; ctx.beginPath(); ctx.arc(-18,30,10,0,Math.PI*2); ctx.arc(18,30,10,0,Math.PI*2); ctx.fill();
-    }else if(mount.id==="mount_bike"){
-      ctx.strokeStyle=mount.accent; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-20,24); ctx.lineTo(20,24); ctx.stroke();
-      ctx.strokeStyle="#ddd"; ctx.beginPath(); ctx.arc(-18,30,9,0,Math.PI*2); ctx.arc(18,30,9,0,Math.PI*2); ctx.stroke();
-    }
-
     if(player.slide>0){ ctx.translate(0,15); ctx.scale(1.15,0.6); }
     ctx.fillStyle=pants.color; ctx.fillRect(-16,-10+sw*0.3,13,34); ctx.fillRect(3,-10-sw*0.3,13,34);
     ctx.fillStyle=shoes.color; ctx.fillRect(-18,22+sw*0.3,16,9); ctx.fillRect(2,22-sw*0.3,16,9);
@@ -636,7 +604,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     const dz=0.012*m;
     obstacles.forEach(o=>{
       o.z-=dz;
-      if(!o.counted && o.z < 0.02){ o.counted=true; dodged++; updateQuestProgress("dodge",1); chaser=Math.max(10,chaser-2.2); }
+      if(!o.counted && o.z < 0.02){ o.counted=true; updateQuestProgress("dodge",1); chaser=Math.max(10,chaser-2.2); }
       if(!o.hit&&o.z<0.14&&o.z>0.01&&o.lane===player.lane&&(o.kind==="arch"?player.slide<=0:player.y>-42)){
         o.hit=true; lives--; invuln=60; chaser=Math.min(100,chaser+22); tone(130,.2,"sawtooth",.09);
         if(lives<=0) endGame();
@@ -674,7 +642,6 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     document.getElementById("hudStage").textContent=stage;
     document.getElementById("hudZone").textContent=getZone().name;
     document.getElementById("hudWeather").textContent=weatherLabel(getWeather());
-    document.getElementById("hudMount").textContent=getMount().name;
     document.getElementById("hudChaser").textContent=Math.floor(chaser)+"%";
     document.getElementById("btnMuteHud").textContent=state.settings.sound?"🔊":"🔇";
   }
@@ -691,8 +658,8 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
       d.innerHTML=`<div style="display:flex;gap:8px;align-items:center"><div class="swatch" style="background:${item.color}"></div><b>${item.name}</b></div><div>${owned?(eq?"لەبەرکراوە":"کڕدراوە"):item.price+" 🪙"}</div><button class="btn ${eq?"btn-teal":owned?"btn-dark":"btn-gold"}">${eq?"چالاکە":owned?"لەبەرکردن":"کڕین"}</button>`;
       d.querySelector("button").onclick=()=>{
         if(eq){ if(item.cat==="goldset"){ state.equipped.goldset=null; saveState(); toast("لادرا"); renderShop(); refreshMenus(); } return; }
-        if(owned){ if(item.cat==="goldset") state.equipped.goldset=item.id; else { if(item.cat!=="mount") state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("لەبەرکرا"); renderShop(); refreshMenus(); }
-        else if(state.coins>=item.price){ state.coins-=item.price; state.owned.push(item.id); if(item.cat==="goldset") state.equipped.goldset=item.id; else { if(item.cat!=="mount") state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("کڕدرا"); renderShop(); refreshMenus(); }
+        if(owned){ if(item.cat==="goldset") state.equipped.goldset=item.id; else { state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("لەبەرکرا"); renderShop(); refreshMenus(); }
+        else if(state.coins>=item.price){ state.coins-=item.price; state.owned.push(item.id); if(item.cat==="goldset") state.equipped.goldset=item.id; else { state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("کڕدرا"); renderShop(); refreshMenus(); }
         else toast("دراو بەش ناکات");
       };
       g.appendChild(d);
@@ -733,7 +700,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-w
     document.getElementById("speedModeSelect").value=state.settings.speedMode;
     document.getElementById("touchModeSelect").value=state.settings.touchMode;
     const eq=state.equipped, fn=id=>(SHOP_ITEMS.find(x=>x.id===id)||{}).name||"هیچ";
-    document.getElementById("equippedSummary").innerHTML=`<b>جل و سواری چالاک:</b><span>سواری: ${fn(eq.mount)}</span><span>زێڕین: ${eq.goldset?fn(eq.goldset):"ناچالاک"}</span><span>کراس: ${fn(eq.shirt)}</span><span>شەڕواڵ: ${fn(eq.pants)}</span><span>سەرپۆش: ${fn(eq.head)}</span><span>پشتێن: ${fn(eq.belt)}</span><span>پێڵاو: ${fn(eq.shoes)}</span>`;
+    document.getElementById("equippedSummary").innerHTML=`<b>جلە چالاکەکان:</b><span>زێڕین: ${eq.goldset?fn(eq.goldset):"ناچالاک"}</span><span>کراس: ${fn(eq.shirt)}</span><span>شەڕواڵ: ${fn(eq.pants)}</span><span>سەرپۆش: ${fn(eq.head)}</span><span>پشتێن: ${fn(eq.belt)}</span><span>پێڵاو: ${fn(eq.shoes)}</span>`;
   }
   function togglePause(){ if(!running) return; paused=!paused; document.getElementById("pausePanel").style.display=paused?"flex":"none"; updateTouch(); }
   function setG(g){ state.gender=g; saveState(); refreshMenus(); }
