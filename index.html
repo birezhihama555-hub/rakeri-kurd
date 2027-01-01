@@ -6,39 +6,41 @@
 <title>ڕاکەری کورد PRO – RAKARI KURD PRO</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0e1b24;color:#f4f7f9;font-family:Tahoma,Arial,sans-serif;user-select:none}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1720;color:#f3f7f9;font-family:Tahoma,Arial,sans-serif;user-select:none}
 #game{position:fixed;inset:0;width:100vw;height:100dvh;display:block;touch-action:none}
-#hud{position:fixed;top:10px;left:10px;right:10px;display:none;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:10}
-.hud-box{display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:rgba(12,24,33,.82);border:1px solid rgba(226,180,75,.6);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:bold;color:#fae096}
+#hud{position:fixed;top:10px;left:10px;right:10px;display:none;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:10}
+.hud-col{display:flex;flex-direction:column;gap:5px}
+.hud-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{background:rgba(10,22,31,.85);border:1px solid rgba(226,180,75,.65);border-radius:10px;padding:5px 10px;font-size:12.5px;font-weight:bold;color:#fae096}
 .hud-btns{display:flex;gap:6px;pointer-events:auto}
-.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(226,180,75,.7);background:#152836;color:#fae096;font-size:16px;font-weight:bold;cursor:pointer}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(226,180,75,.72);background:#152836;color:#fae096;font-size:16px;font-weight:bold;cursor:pointer}
 #controls{position:fixed;bottom:14px;left:14px;right:14px;display:none;justify-content:space-between;direction:ltr;pointer-events:none;z-index:10}
 .ctrl-row{display:flex;gap:10px;pointer-events:auto}
-.ctrl-btn{width:62px;height:62px;border-radius:16px;border:1.5px solid rgba(250,224,150,.75);background:rgba(15,30,40,.75);color:#fff;font-size:20px;font-weight:bold;cursor:pointer;touch-action:none}
-.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,12,17,.82);padding:14px;z-index:25;overflow-y:auto}
-.card{width:min(520px,100%);max-height:90dvh;overflow-y:auto;background:#142532;border:1.5px solid rgba(226,180,75,.68);border-radius:18px;padding:18px}
+.ctrl-btn{width:62px;height:62px;border-radius:16px;border:1.5px solid rgba(250,224,150,.78);background:rgba(14,29,39,.78);color:#fff;font-size:20px;font-weight:bold;cursor:pointer;touch-action:none}
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,11,16,.84);padding:14px;z-index:25;overflow-y:auto}
+.card{width:min(560px,100%);max-height:92dvh;overflow-y:auto;background:#132431;border:1.5px solid rgba(226,180,75,.7);border-radius:18px;padding:18px}
 h1,h2{margin:0 0 8px;color:#fae096;text-align:center}
 .sub{color:#b6cad4;font-size:13px;text-align:center;margin:0 0 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
-input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(226,180,75,.45);background:#0c1821;color:#fff;font-size:14px}
-button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(226,180,75,.45);background:#0b1720;color:#fff;font-size:14px}
+button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:13.5px;font-weight:bold;cursor:pointer}
 .btn-gold{background:#e2b44b;color:#12191f}
 .btn-teal{background:#1f8a74;color:#fff}
-.btn-dark{background:#213747;color:#fff}
+.btn-dark{background:#203646;color:#fff}
 .btn-red{background:#9f3624;color:#fff}
-.choice{flex:1 1 130px;padding:10px;border-radius:11px;background:#0f1d28;border:1.5px solid rgba(226,180,75,.35);color:#fff;font-weight:bold;cursor:pointer}
+.choice{flex:1 1 130px;padding:10px;border-radius:11px;background:#0e1c27;border:1.5px solid rgba(226,180,75,.35);color:#fff;font-weight:bold;cursor:pointer}
 .choice.active{border-color:#fae096;background:#1e3f52}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
-.tab{padding:6px 10px;border-radius:8px;background:#0e1c26;border:1px solid rgba(226,180,75,.3);color:#b6cad4;font-size:12px;cursor:pointer}
+.tab{padding:6px 10px;border-radius:8px;background:#0d1b25;border:1px solid rgba(226,180,75,.3);color:#b6cad4;font-size:12px;cursor:pointer}
 .tab.active{background:#e2b44b;color:#12191f;font-weight:bold}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
-.item{background:#0d1a24;border:1px solid rgba(226,180,75,.3);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{background:#0c1923;border:1px solid rgba(226,180,75,.3);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .item.equipped{border-color:#53d9a8}
-.swatch{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.35)}
+.swatch{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.35);flex-shrink:0}
 .lb-table{width:100%;border-collapse:collapse;font-size:13px}
 .lb-table th,.lb-table td{padding:7px 5px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right}
-.setting-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0d1a24;padding:9px 11px;border-radius:10px;margin:6px 0}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0c1923;padding:9px 11px;border-radius:10px;margin:6px 0}
+.quest-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0c1923;border:1px solid rgba(226,180,75,.28);border-radius:11px;padding:10px;margin:7px 0;font-size:13px}
 .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#132835;color:#fae096;border:1px solid #e2b44b;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:bold;z-index:50;display:none}
 </style>
 </head>
@@ -47,12 +49,20 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
 <canvas id="game"></canvas>
 
 <div id="hud">
-  <div class="hud-box">
-    <div class="chip">👤 <span id="hudName">یاریزان</span></div>
-    <div class="chip">⭐ <span id="hudScore">0</span></div>
-    <div class="chip">🪙 <span id="hudCoins">0</span></div>
-    <div class="chip">❤️ <span id="hudLives">3</span></div>
-    <div class="chip">قۆناغ <span id="hudStage">1</span></div>
+  <div class="hud-col">
+    <div class="hud-row">
+      <div class="chip">👤 <span id="hudName">یاریزان</span></div>
+      <div class="chip">⭐ <span id="hudScore">0</span></div>
+      <div class="chip">🪙 <span id="hudCoins">0</span></div>
+      <div class="chip">❤️ <span id="hudLives">3</span></div>
+      <div class="chip">قۆناغ <span id="hudStage">1</span></div>
+    </div>
+    <div class="hud-row">
+      <div class="chip">🏔️ <span id="hudZone">هەورامان</span></div>
+      <div class="chip">🌤️ <span id="hudWeather">ڕۆژ</span></div>
+      <div class="chip">🐎 <span id="hudMount">ڕاکردن</span></div>
+      <div class="chip">⚠️ دوژمن: <span id="hudChaser">0%</span></div>
+    </div>
   </div>
   <div class="hud-btns">
     <button class="icon-btn" id="btnMuteHud">🔊</button>
@@ -77,7 +87,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
 <div class="panel" id="menuPanel">
   <div class="card">
     <h1>ڕاکەری کورد PRO</h1>
-    <p class="sub">RAKARI KURD PRO</p>
+    <p class="sub">RAKARI KURD PRO — هەورامان، زاگرۆس، سواری، کەشوهەوا و ئەرکی ڕۆژانە</p>
     <input type="text" id="playerNameInput" maxlength="20" placeholder="ناوی یاریزان...">
     <div class="row">
       <button class="choice" id="chooseMale">کوڕی کورد</button>
@@ -88,11 +98,14 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
       <button class="btn btn-teal" id="btnOpenShop" style="flex:1">دوکان</button>
     </div>
     <div class="row">
+      <button class="btn btn-dark" id="btnOpenQuests" style="flex:1">ئەرکی ڕۆژانە</button>
       <button class="btn btn-dark" id="btnOpenChar" style="flex:1">کارەکتەر</button>
       <button class="btn btn-dark" id="btnOpenLB" style="flex:1">باشترینەکان</button>
       <button class="btn btn-dark" id="btnOpenSettings" style="flex:1">ڕێکخستن</button>
     </div>
-    <p class="sub" style="margin-bottom:0">دراو: <b id="menuCoins">0</b> 🪙 | خەڵات: <b id="menuRewards">0</b> 🏅</p>
+    <p class="sub" style="margin-bottom:0">
+      دراو: <b id="menuCoins">0</b> 🪙 | خەڵات: <b id="menuRewards">0</b> 🏅 | سندووقی نهێنی: <b id="menuMystery">0</b> 🎁
+    </p>
   </div>
 </div>
 
@@ -102,6 +115,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     <p class="sub">دراو: <b id="shopCoins">0</b> 🪙</p>
     <div class="tabs" id="shopTabs">
       <button class="tab active" data-cat="all">هەموو</button>
+      <button class="tab" data-cat="mount">سواری</button>
       <button class="tab" data-cat="shirt">کراس</button>
       <button class="tab" data-cat="pants">شەڕواڵ</button>
       <button class="tab" data-cat="head">جامانە / لەچک</button>
@@ -111,6 +125,14 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     </div>
     <div class="shop-grid" id="shopGrid"></div>
     <div class="row"><button class="btn btn-gold" id="btnCloseShop" style="flex:1">گەڕانەوە</button></div>
+  </div>
+</div>
+
+<div class="panel" id="questPanel" style="display:none">
+  <div class="card">
+    <h2>ئەرکی ڕۆژانە</h2>
+    <div id="questList"></div>
+    <div class="row"><button class="btn btn-gold" id="btnCloseQuests" style="flex:1">داخستن</button></div>
   </div>
 </div>
 
@@ -148,8 +170,19 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     <h2>ڕێکخستن</h2>
     <div class="setting-row"><span>دەنگ</span><button class="btn btn-dark" id="toggleSoundBtn">چالاک</button></div>
     <div class="setting-row">
+      <span>کەشوهەوا و کات</span>
+      <select id="weatherSelect" style="width:155px">
+        <option value="auto">خۆکار (شەو و ڕۆژ و کەش)</option>
+        <option value="day">ڕۆژی خۆرەتاو</option>
+        <option value="night">شەو</option>
+        <option value="rain">باران</option>
+        <option value="snow">بەفر</option>
+        <option value="storm">ڕەشەبا</option>
+      </select>
+    </div>
+    <div class="setting-row">
       <span>خێرایی سەرەتا</span>
-      <select id="speedModeSelect" style="width:150px">
+      <select id="speedModeSelect" style="width:155px">
         <option value="calm">هێمن</option>
         <option value="normal">مامناوەند</option>
         <option value="fast">خێرا</option>
@@ -157,7 +190,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     </div>
     <div class="setting-row">
       <span>دوگمەکانی مۆبایل</span>
-      <select id="touchModeSelect" style="width:150px">
+      <select id="touchModeSelect" style="width:155px">
         <option value="auto">خۆکار</option>
         <option value="on">هەمیشە دیار</option>
         <option value="off">شاراوە</option>
@@ -190,6 +223,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     <p class="sub" id="overPlayer"></p>
     <div class="setting-row"><span>خاڵ</span><b id="finalScore">0</b></div>
     <div class="setting-row"><span>دراو</span><b id="finalCoins">0</b></div>
+    <div class="setting-row"><span>سندووقی نهێنی</span><b id="finalMystery">0</b></div>
     <div class="setting-row"><span>خەڵات</span><b id="finalReward">0</b></div>
     <div class="setting-row"><span>قۆناغ</span><b id="finalStage">1</b></div>
     <div class="row">
@@ -205,28 +239,62 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
 
 <script>
 (() => {
-  const KEY = "rakari_kurd_pro_plain_v1";
+  const KEY = "rakari_kurd_pro_full_v1";
+  const TODAY = new Date().toISOString().slice(0,10);
+
   const SHOP_ITEMS = [
+    // سواری
+    { id:"mount_none", cat:"mount", name:"ڕاکردنی سادە", price:0, color:"#4c6473", accent:"#82a1b3", speedBonus:0, armor:0 },
+    { id:"mount_bike", cat:"mount", name:"پاسکیلی شاخاوی", price:280, color:"#2d8a75", accent:"#66d4ba", speedBonus:0.14, armor:1 },
+    { id:"mount_moto", cat:"mount", name:"ماتۆڕی کوردستان", price:520, color:"#b33939", accent:"#ff7b7b", speedBonus:0.28, armor:1 },
+    { id:"mount_horse", cat:"mount", name:"ئەسپی ڕەسەنی کوردی", price:760, color:"#6e4226", accent:"#e2b44b", speedBonus:0.22, armor:2 },
+    // کراس
     { id:"shirt_1", cat:"shirt", name:"کراسی کوردی سەوز", price:0, color:"#1d6f5f", accent:"#46c4a6" },
     { id:"shirt_2", cat:"shirt", name:"کراسی شازادەیی نیلی", price:180, color:"#24486e", accent:"#5594d4" },
     { id:"shirt_3", cat:"shirt", name:"کراسی سووری سۆرانی", price:320, color:"#8f2e39", accent:"#dc5c6c" },
+    { id:"shirt_4", cat:"shirt", name:"کراسی نەخشێنراوی هەورامان", price:460, color:"#2e6b4e", accent:"#f0c766" },
+    // شەڕواڵ
     { id:"pants_1", cat:"pants", name:"شەڕواڵی ڕەش", price:0, color:"#1e2328", accent:"#454f59" },
     { id:"pants_2", cat:"pants", name:"شەڕواڵی زەیتوونی", price:160, color:"#3d523a", accent:"#6d9168" },
+    { id:"pants_3", cat:"pants", name:"شەڕواڵی زاگرۆسی", price:310, color:"#4a3c31", accent:"#9c7d63" },
+    // جامانە / لەچک
     { id:"head_1", cat:"head", name:"سەرپۆشی نەریتی", price:0, color:"#e5dec9", accent:"#a83e2d" },
     { id:"head_2", cat:"head", name:"جامانەی ڕەش و سپی", price:220, color:"#f5f1e8", accent:"#141414" },
     { id:"head_3", cat:"head", name:"لەچکی ئاوریشمی", price:360, color:"#68325d", accent:"#f0c766" },
+    { id:"head_4", cat:"head", name:"جامانەی سوور و زێڕ", price:480, color:"#9e2a2b", accent:"#fae096" },
+    // پشتێن
     { id:"belt_1", cat:"belt", name:"پشتێنی زێڕین", price:0, color:"#d4a33a", accent:"#7a5514" },
     { id:"belt_2", cat:"belt", name:"پشتێنی چەرم", price:150, color:"#5c3723", accent:"#c48d54" },
+    { id:"belt_3", cat:"belt", name:"پشتێنی زیوی", price:290, color:"#b9c5cf", accent:"#57636e" },
+    // پێڵاو
     { id:"shoes_1", cat:"shoes", name:"پێڵاوی شاخاوی", price:0, color:"#3b281e", accent:"#7c563e" },
     { id:"shoes_2", cat:"shoes", name:"کڵاشی هەورامی", price:260, color:"#ece5d5", accent:"#3a2d24" },
-    { id:"gold_1", cat:"goldset", name:"تاقمی زێڕینی کوردی", price:900, color:"#c99324", accent:"#fff2b8" }
+    { id:"shoes_3", cat:"shoes", name:"پێڵاوی میرنشین", price:420, color:"#24292e", accent:"#e2b44b" },
+    // جل‌وبەرگی زێڕین
+    { id:"gold_1", cat:"goldset", name:"تاقمی زێڕینی کوردی", price:900, color:"#c99324", accent:"#fff2b8" },
+    { id:"gold_2", cat:"goldset", name:"تاقمی زێڕینی زاگرۆس", price:1400, color:"#b07517", accent:"#ffe680" }
+  ];
+
+  const ZONES = [
+    { name:"هەورامان", skyTop:"#15364a", skyBot:"#e7c68b", ground:"#2b5239", road:"#3c4248", line:"#e2b44b" },
+    { name:"زاگرۆس", skyTop:"#1c2d45", skyBot:"#d4a574", ground:"#3b4d38", road:"#453e38", line:"#f0c766" },
+    { name:"دۆڵی کوردستان", skyTop:"#113d3b", skyBot:"#c4e0b1", ground:"#215938", road:"#314045", line:"#8ce0b7" },
+    { name:"شارەکانی کوردستان", skyTop:"#152236", skyBot:"#dfb179", ground:"#28333d", road:"#2b3036", line:"#fae096" }
+  ];
+
+  const DEFAULT_QUESTS = [
+    { id:"q_coins", title:"کۆکردنەوەی 30 دراو لە گەشتدا", target:30, reward:120, claimed:false },
+    { id:"q_score", title:"گەیشتن بە 900 خاڵ", target:900, reward:160, claimed:false },
+    { id:"q_dodge", title:"خۆدزینەوە لە 15 بەربەست", target:15, reward:140, claimed:false }
   ];
 
   const DEFAULT_STATE = {
-    name:"یاریزان", gender:"male", coins:150, rewards:0,
-    owned:["shirt_1","pants_1","head_1","belt_1","shoes_1"],
-    equipped:{ shirt:"shirt_1", pants:"pants_1", head:"head_1", belt:"belt_1", shoes:"shoes_1", goldset:null },
-    settings:{ sound:true, speedMode:"calm", touchMode:"auto" },
+    name:"یاریزان", gender:"male", coins:200, rewards:0, mystery:0,
+    owned:["mount_none","shirt_1","pants_1","head_1","belt_1","shoes_1"],
+    equipped:{ mount:"mount_none", shirt:"shirt_1", pants:"pants_1", head:"head_1", belt:"belt_1", shoes:"shoes_1", goldset:null },
+    settings:{ sound:true, speedMode:"calm", touchMode:"auto", weather:"auto" },
+    questDate:TODAY,
+    quests:JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
     leaderboard:[{ name:"ئاراس", score:1200, stage:3, coins:80 }]
   };
 
@@ -236,7 +304,16 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
       const raw = localStorage.getItem(KEY);
       if(!raw) return cloneDef();
       const p = JSON.parse(raw);
-      return { ...cloneDef(), ...p, equipped:{...DEFAULT_STATE.equipped,...(p.equipped||{})}, settings:{...DEFAULT_STATE.settings,...(p.settings||{})} };
+      const base = cloneDef();
+      const quests = (p.questDate === TODAY && Array.isArray(p.quests)) ? p.quests : base.quests;
+      return {
+        ...base, ...p,
+        questDate:TODAY,
+        quests,
+        owned:[...new Set([...base.owned, ...(Array.isArray(p.owned)?p.owned:[])])],
+        equipped:{...base.equipped,...(p.equipped||{})},
+        settings:{...base.settings,...(p.settings||{})}
+      };
     }catch{ return cloneDef(); }
   }
   let state = loadState();
@@ -246,7 +323,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
   function toast(msg){
     const el = document.getElementById("toast");
     el.textContent = msg; el.style.display = "block";
-    clearTimeout(toastTimer); toastTimer = setTimeout(()=> el.style.display = "none", 1900);
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=> el.style.display = "none", 2000);
   }
 
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -273,25 +350,53 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
   }
   window.addEventListener("resize", resize);
 
-  let running=false, paused=false, frame=0, score=0, runCoins=0, lives=3, stage=1, invuln=0, spawnCd=55;
+  let running=false, paused=false, frame=0, score=0, runCoins=0, runMystery=0, dodged=0, lives=3, stage=1, invuln=0, spawnCd=55, chaser=25;
   const lanes = [-1, 0, 1];
   const player = { lane:1, laneX:0, y:0, vy:0, grounded:true, slide:0, phase:0 };
-  let obstacles=[], coins=[];
+  let obstacles=[], coins=[], mysteryBoxes=[], animals=[], eagle={ x:0.5, y:0.22, dir:1 }, weatherParticles=[];
 
+  function getMount(){ return SHOP_ITEMS.find(x=>x.id===state.equipped.mount) || SHOP_ITEMS[0]; }
+  function getZone(){ return ZONES[(stage - 1) % ZONES.length]; }
+  function getWeather(){
+    const pref = state.settings.weather;
+    if(pref && pref !== "auto") return pref;
+    const cycle = ["day","rain","snow","storm","night"];
+    return cycle[Math.floor(frame / 720) % cycle.length];
+  }
+  function weatherLabel(w){
+    return { day:"ڕۆژ", night:"شەو", rain:"باران", snow:"بەفر", storm:"ڕەشەبا" }[w] || "ڕۆژ";
+  }
   function speedMult(){
     const base = state.settings.speedMode === "fast" ? 1.25 : state.settings.speedMode === "normal" ? 1.0 : 0.78;
-    return base + Math.min(1.5, (stage - 1) * 0.1);
+    const mountBonus = getMount().speedBonus || 0;
+    return base + mountBonus + Math.min(1.5, (stage - 1) * 0.1);
   }
   function lerp(a,b,t){ return a + (b - a) * t; }
   function getItem(cat){ return SHOP_ITEMS.find(x=>x.id===state.equipped[cat]) || SHOP_ITEMS.find(x=>x.cat===cat); }
+
+  function updateQuestProgress(type, amount){
+    state.quests.forEach(q=>{
+      if(q.claimed) return;
+      if(type==="coins" && q.id==="q_coins") q.progress = Math.min(q.target, (q.progress||0) + amount);
+      if(type==="score" && q.id==="q_score") q.progress = Math.max(q.progress||0, Math.min(q.target, Math.floor(amount)));
+      if(type==="dodge" && q.id==="q_dodge") q.progress = Math.min(q.target, (q.progress||0) + amount);
+    });
+  }
 
   function startGame(){
     const n = document.getElementById("playerNameInput").value.trim();
     if(n) state.name = n;
     saveState();
     hidePanels();
-    running = true; paused = false; frame = 0; score = 0; runCoins = 0; lives = 3; stage = 1; invuln = 0; spawnCd = 60;
-    obstacles = []; coins = [];
+    running = true; paused = false; frame = 0; score = 0; runCoins = 0; runMystery = 0; dodged = 0;
+    lives = 3 + (getMount().armor || 0);
+    stage = 1; invuln = 0; spawnCd = 60; chaser = 25;
+    obstacles = []; coins = []; mysteryBoxes = [];
+    animals = [
+      { lane:0, z:0.85, kind:"fox" },
+      { lane:2, z:0.55, kind:"goat" }
+    ];
+    weatherParticles = Array.from({length:65}, ()=>({ x:Math.random()*W, y:Math.random()*H, s:1+Math.random()*2.5 }));
     player.lane = 1; player.laneX = 0; player.y = 0; player.vy = 0; player.grounded = true; player.slide = 0;
     document.getElementById("hud").style.display = "flex";
     updateTouch(); syncHUD();
@@ -299,8 +404,10 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
 
   function endGame(){
     running = false; paused = false;
-    const reward = stage * 20;
-    state.coins += runCoins + reward; state.rewards += reward;
+    const reward = stage * 25;
+    state.coins += runCoins + reward + runMystery * 45;
+    state.rewards += reward;
+    state.mystery += runMystery;
     state.leaderboard.push({ name:state.name, score:Math.floor(score), stage, coins:runCoins });
     state.leaderboard.sort((a,b)=>b.score-a.score); state.leaderboard = state.leaderboard.slice(0,10);
     saveState();
@@ -309,6 +416,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     document.getElementById("overPlayer").textContent = `${state.name} (${state.gender==="female"?"کچ":"کوڕ"})`;
     document.getElementById("finalScore").textContent = Math.floor(score);
     document.getElementById("finalCoins").textContent = runCoins;
+    document.getElementById("finalMystery").textContent = runMystery;
     document.getElementById("finalReward").textContent = reward + " 🪙";
     document.getElementById("finalStage").textContent = stage;
     document.getElementById("overPanel").style.display = "flex";
@@ -358,14 +466,30 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     return { x:t.cx + laneF*t.laneW, y:t.y, s:0.18 + p*1.02, laneW:t.laneW };
   }
 
-  function drawRoad(){
+  function drawScene(){
+    const z = getZone(), w = getWeather();
     const sky = ctx.createLinearGradient(0,0,0,horizonY);
-    sky.addColorStop(0,"#1b3b4d"); sky.addColorStop(1,"#8ab3bd");
+    if(w==="night"){ sky.addColorStop(0,"#07111d"); sky.addColorStop(1,"#1e354d"); }
+    else if(w==="storm"){ sky.addColorStop(0,"#1b232b"); sky.addColorStop(1,"#485663"); }
+    else{ sky.addColorStop(0,z.skyTop); sky.addColorStop(1,z.skyBot); }
     ctx.fillStyle = sky; ctx.fillRect(0,0,W,horizonY+4);
 
-    ctx.fillStyle = "#2b4d3b"; ctx.fillRect(0,horizonY,W,H-horizonY);
+    // Mountains (Hawraman / Zagros)
+    ctx.fillStyle = w==="night"?"#12202b":"#29473a";
+    ctx.beginPath(); ctx.moveTo(0,horizonY);
+    for(let x=0;x<=W+160;x+=160){ ctx.lineTo(x+80,horizonY-58); ctx.lineTo(x+160,horizonY); }
+    ctx.fill();
+
+    // Flying Kurdistan Eagle
+    const ex = (eagle.x * W);
+    const ey = horizonY * 0.45 + Math.sin(frame*0.06)*12;
+    const wing = Math.sin(frame*0.22)*10;
+    ctx.strokeStyle = "#f5e8c8"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ex-18,ey+wing); ctx.quadraticCurveTo(ex,ey-6,ex+18,ey+wing); ctx.stroke();
+
+    ctx.fillStyle = z.ground; ctx.fillRect(0,horizonY,W,H-horizonY);
     const t0=trackAt(0), t1=trackAt(1);
-    ctx.fillStyle = "#3c4248";
+    ctx.fillStyle = z.road;
     ctx.beginPath(); ctx.moveTo(t0.cx-t0.w*0.52,t0.y); ctx.lineTo(t0.cx+t0.w*0.52,t0.y); ctx.lineTo(t1.cx+t1.w*0.54,t1.y); ctx.lineTo(t1.cx-t1.w*0.54,t1.y); ctx.closePath(); ctx.fill();
 
     const scroll = (frame*0.03*speedMult())%1;
@@ -373,17 +497,48 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
       const p1 = Math.pow(((i+scroll)/11),1.8), p2 = Math.pow(Math.min(1,(i+scroll+0.6)/11),1.8);
       const a=trackAt(p1), b=trackAt(p2);
       for(const off of [-1.45,-0.5,0.5,1.45]){
-        ctx.strokeStyle="#e2b44b"; ctx.lineWidth=Math.max(1.2,p1*3);
+        ctx.strokeStyle=z.line; ctx.lineWidth=Math.max(1.2,p1*3);
         ctx.beginPath(); ctx.moveTo(a.cx+off*a.laneW,a.y); ctx.lineTo(b.cx+off*b.laneW,b.y); ctx.stroke();
       }
     }
+
+    // Weather particles
+    if(w==="rain"||w==="snow"||w==="storm"){
+      ctx.strokeStyle = w==="snow"?"rgba(255,255,255,.85)":"rgba(180,220,255,.65)";
+      ctx.lineWidth = w==="snow"?3:1.5;
+      weatherParticles.forEach(p=>{
+        ctx.beginPath();
+        if(w==="snow"){ ctx.arc(p.x,p.y,p.s,0,Math.PI*2); }
+        else{ ctx.moveTo(p.x,p.y); ctx.lineTo(p.x-(w==="storm"?9:2),p.y+13); }
+        ctx.stroke();
+      });
+    }
+  }
+
+  function drawAnimal(a){
+    const pr = proj(a.z, lanes[a.lane]), s = pr.s;
+    ctx.save(); ctx.translate(pr.x, pr.y - 10*s);
+    ctx.fillStyle = a.kind==="fox"?"#c96a2b":"#d6cfc2";
+    ctx.beginPath(); ctx.ellipse(0,0,18*s,10*s,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(13*s,-8*s,7*s,0,Math.PI*2); ctx.fill();
+    ctx.restore();
   }
 
   function drawObstacle(o){
-    const pr = proj(o.z, lanes[o.lane]), w = pr.laneW*0.78, s = pr.s;
+    const pr = proj(o.z, lanes[o.lane]), w = pr.laneW*0.8, s = pr.s;
     ctx.save(); ctx.translate(pr.x,pr.y);
-    if(o.kind==="barrier"){ ctx.fillStyle="#7a352a"; ctx.fillRect(-w*0.5,-42*s,w,42*s); }
-    else{ ctx.fillStyle="#3a454f"; ctx.fillRect(-w*0.5,-96*s,w*0.18,96*s); ctx.fillRect(w*0.32,-96*s,w*0.18,96*s); ctx.fillStyle="#e2b44b"; ctx.fillRect(-w*0.55,-96*s,w*1.1,26*s); }
+    if(o.kind==="train"){
+      ctx.fillStyle="#8f2d38"; ctx.fillRect(-w*0.5,-78*s,w,78*s);
+      ctx.fillStyle="#e2b44b"; ctx.fillRect(-w*0.5,-66*s,w,10*s);
+    }else if(o.kind==="car"){
+      ctx.fillStyle="#2b6cb0"; ctx.fillRect(-w*0.48,-46*s,w*0.96,46*s);
+      ctx.fillStyle="#bee3f8"; ctx.fillRect(-w*0.35,-38*s,w*0.7,14*s);
+    }else if(o.kind==="barrier"){
+      ctx.fillStyle="#7a352a"; ctx.fillRect(-w*0.5,-42*s,w,42*s);
+    }else{
+      ctx.fillStyle="#3a454f"; ctx.fillRect(-w*0.5,-96*s,w*0.18,96*s); ctx.fillRect(w*0.32,-96*s,w*0.18,96*s);
+      ctx.fillStyle="#e2b44b"; ctx.fillRect(-w*0.55,-96*s,w*1.1,26*s);
+    }
     ctx.restore();
   }
 
@@ -394,14 +549,47 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     ctx.restore();
   }
 
+  function drawMystery(m){
+    const pr = proj(m.z, lanes[m.lane]), s = pr.s;
+    ctx.save(); ctx.translate(pr.x, pr.y - 28*s);
+    ctx.fillStyle="#9b59b6"; ctx.fillRect(-13*s,-13*s,26*s,26*s);
+    ctx.strokeStyle="#fae096"; ctx.lineWidth=2.5*s; ctx.strokeRect(-13*s,-13*s,26*s,26*s);
+    ctx.restore();
+  }
+
+  function drawChaser(){
+    const closeness = Math.min(0.42, 0.14 + (chaser/100)*0.26);
+    const pr = proj(closeness, player.laneX * 0.92);
+    const s = pr.s;
+    ctx.save(); ctx.translate(pr.x, pr.y - 22*s);
+    ctx.fillStyle="rgba(180,35,35,.88)";
+    ctx.beginPath(); ctx.arc(0,-34*s,16*s,0,Math.PI*2); ctx.fill();
+    ctx.fillRect(-20*s,-20*s,40*s,34*s);
+    ctx.restore();
+  }
+
   function drawPlayer(){
     player.laneX = lerp(player.laneX, lanes[player.lane], 0.24);
     const pr = proj(0.05, player.laneX);
     if(invuln>0 && Math.floor(invuln/4)%2===0) return;
+    const mount = getMount();
     const gset = state.equipped.goldset ? SHOP_ITEMS.find(x=>x.id===state.equipped.goldset) : null;
     const shirt=gset||getItem("shirt"), pants=gset||getItem("pants"), head=gset||getItem("head"), belt=gset||getItem("belt"), shoes=gset||getItem("shoes");
     const sw = Math.sin(player.phase)*13;
+
     ctx.save(); ctx.translate(pr.x, groundY-34+player.y);
+    // Mount base
+    if(mount.id==="mount_horse"){
+      ctx.fillStyle=mount.color; ctx.beginPath(); ctx.ellipse(0,24,34,14,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=mount.accent; ctx.fillRect(-16,12,32,6);
+    }else if(mount.id==="mount_moto"){
+      ctx.fillStyle=mount.color; ctx.fillRect(-24,14,48,14);
+      ctx.fillStyle="#111"; ctx.beginPath(); ctx.arc(-18,30,10,0,Math.PI*2); ctx.arc(18,30,10,0,Math.PI*2); ctx.fill();
+    }else if(mount.id==="mount_bike"){
+      ctx.strokeStyle=mount.accent; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-20,24); ctx.lineTo(20,24); ctx.stroke();
+      ctx.strokeStyle="#ddd"; ctx.beginPath(); ctx.arc(-18,30,9,0,Math.PI*2); ctx.arc(18,30,9,0,Math.PI*2); ctx.stroke();
+    }
+
     if(player.slide>0){ ctx.translate(0,15); ctx.scale(1.15,0.6); }
     ctx.fillStyle=pants.color; ctx.fillRect(-16,-10+sw*0.3,13,34); ctx.fillRect(3,-10-sw*0.3,13,34);
     ctx.fillStyle=shoes.color; ctx.fillRect(-18,22+sw*0.3,16,9); ctx.fillRect(2,22-sw*0.3,16,9);
@@ -414,26 +602,66 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
 
   function update(){
     frame++; const m=speedMult(); score+=0.22*m; stage=Math.min(20,1+Math.floor(score/450));
+    updateQuestProgress("score", score);
+
+    eagle.x += eagle.dir * 0.0022 * m;
+    if(eagle.x > 0.88) eagle.dir = -1;
+    if(eagle.x < 0.12) eagle.dir = 1;
+
+    const w = getWeather();
+    const wind = w==="storm" ? -5.5 : w==="snow" ? -0.8 : -1.5;
+    weatherParticles.forEach(p=>{
+      p.x += wind; p.y += (w==="snow"?1.8:8.5);
+      if(p.y>H){ p.y=-10; p.x=Math.random()*W; }
+      if(p.x<0) p.x=W;
+    });
+
     if(!player.grounded){ player.y+=player.vy; player.vy+=0.7; if(player.y>=0){ player.y=0; player.vy=0; player.grounded=true; } }
     if(player.slide>0) player.slide--; if(invuln>0) invuln--;
     if(player.grounded && player.slide===0) player.phase+=0.24*m;
+
+    chaser = Math.min(100, chaser + 0.025 * m);
+
     spawnCd-=m;
     if(spawnCd<=0){
-      const lane=Math.floor(Math.random()*3), kind=Math.random()<0.55?"barrier":"arch";
-      obstacles.push({lane,z:1,kind,hit:false});
+      const lane=Math.floor(Math.random()*3);
+      const r=Math.random();
+      const kind = r<0.25?"train":r<0.5?"car":r<0.75?"barrier":"arch";
+      obstacles.push({lane,z:1,kind,hit:false,counted:false});
       for(let i=0;i<3;i++) coins.push({lane,z:1.08+i*0.08,air:kind==="arch"&&i===1,taken:false});
+      if(Math.random()<0.32) mysteryBoxes.push({lane:(lane+1)%3,z:1.25,taken:false});
       spawnCd=Math.max(36,74-stage*3);
     }
+
     const dz=0.012*m;
-    obstacles.forEach(o=>{ o.z-=dz; if(!o.hit&&o.z<0.14&&o.z>0.01&&o.lane===player.lane&&(o.kind==="arch"?player.slide<=0:player.y>-40)){ o.hit=true; lives--; invuln=60; tone(130,.2,"sawtooth",.09); if(lives<=0) endGame(); } });
-    coins.forEach(c=>{ c.z-=dz; if(!c.taken&&c.z<0.16&&c.z>0&&c.lane===player.lane){ c.taken=true; runCoins++; score+=15; tone(950,.08); } });
-    obstacles=obstacles.filter(o=>o.z>-0.1); coins=coins.filter(c=>c.z>-0.1&&!c.taken);
+    obstacles.forEach(o=>{
+      o.z-=dz;
+      if(!o.counted && o.z < 0.02){ o.counted=true; dodged++; updateQuestProgress("dodge",1); chaser=Math.max(10,chaser-2.2); }
+      if(!o.hit&&o.z<0.14&&o.z>0.01&&o.lane===player.lane&&(o.kind==="arch"?player.slide<=0:player.y>-42)){
+        o.hit=true; lives--; invuln=60; chaser=Math.min(100,chaser+22); tone(130,.2,"sawtooth",.09);
+        if(lives<=0) endGame();
+      }
+    });
+    coins.forEach(c=>{ c.z-=dz; if(!c.taken&&c.z<0.16&&c.z>0&&c.lane===player.lane){ c.taken=true; runCoins++; score+=15; updateQuestProgress("coins",1); tone(950,.08); } });
+    mysteryBoxes.forEach(mb=>{ mb.z-=dz; if(!mb.taken&&mb.z<0.16&&mb.z>0&&mb.lane===player.lane){ mb.taken=true; runMystery++; score+=40; chaser=Math.max(5,chaser-12); toast("🎁 خەڵاتی نهێنی وەرگیرا!"); tone(1200,.14,"triangle"); } });
+    animals.forEach(a=>{ a.z-=dz*0.65; if(a.z<-0.1){ a.z=1.0; a.lane=Math.floor(Math.random()*3); a.kind=a.kind==="fox"?"goat":"fox"; } });
+
+    obstacles=obstacles.filter(o=>o.z>-0.1);
+    coins=coins.filter(c=>c.z>-0.1&&!c.taken);
+    mysteryBoxes=mysteryBoxes.filter(mb=>mb.z>-0.1&&!mb.taken);
     syncHUD();
   }
 
   function render(){
-    drawRoad();
-    [...obstacles.map(o=>({z:o.z,f:()=>drawObstacle(o)})),...coins.map(c=>({z:c.z,f:()=>drawCoin(c)}))].sort((a,b)=>b.z-a.z).forEach(x=>x.f());
+    drawScene();
+    const list = [
+      ...obstacles.map(o=>({z:o.z,f:()=>drawObstacle(o)})),
+      ...coins.map(c=>({z:c.z,f:()=>drawCoin(c)})),
+      ...mysteryBoxes.map(mb=>({z:mb.z,f:()=>drawMystery(mb)})),
+      ...animals.map(a=>({z:a.z,f:()=>drawAnimal(a)}))
+    ].sort((a,b)=>b.z-a.z);
+    list.forEach(x=>x.f());
+    drawChaser();
     drawPlayer();
   }
   function loop(){ if(running&&!paused){ update(); render(); } requestAnimationFrame(loop); }
@@ -444,11 +672,16 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
     document.getElementById("hudCoins").textContent=state.coins+runCoins;
     document.getElementById("hudLives").textContent=Math.max(0,lives);
     document.getElementById("hudStage").textContent=stage;
+    document.getElementById("hudZone").textContent=getZone().name;
+    document.getElementById("hudWeather").textContent=weatherLabel(getWeather());
+    document.getElementById("hudMount").textContent=getMount().name;
+    document.getElementById("hudChaser").textContent=Math.floor(chaser)+"%";
     document.getElementById("btnMuteHud").textContent=state.settings.sound?"🔊":"🔇";
   }
 
   let activeCat="all", retPanel="menuPanel";
-  function hidePanels(){ ["menuPanel","shopPanel","charPanel","lbPanel","settingsPanel","pausePanel","overPanel"].forEach(id=>document.getElementById(id).style.display="none"); }
+  function hidePanels(){ ["menuPanel","shopPanel","questPanel","charPanel","lbPanel","settingsPanel","pausePanel","overPanel"].forEach(id=>document.getElementById(id).style.display="none"); }
+
   function renderShop(){
     document.getElementById("shopCoins").textContent=state.coins;
     const g=document.getElementById("shopGrid"); g.innerHTML="";
@@ -458,27 +691,49 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
       d.innerHTML=`<div style="display:flex;gap:8px;align-items:center"><div class="swatch" style="background:${item.color}"></div><b>${item.name}</b></div><div>${owned?(eq?"لەبەرکراوە":"کڕدراوە"):item.price+" 🪙"}</div><button class="btn ${eq?"btn-teal":owned?"btn-dark":"btn-gold"}">${eq?"چالاکە":owned?"لەبەرکردن":"کڕین"}</button>`;
       d.querySelector("button").onclick=()=>{
         if(eq){ if(item.cat==="goldset"){ state.equipped.goldset=null; saveState(); toast("لادرا"); renderShop(); refreshMenus(); } return; }
-        if(owned){ if(item.cat==="goldset") state.equipped.goldset=item.id; else { state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("لەبەرکرا"); renderShop(); refreshMenus(); }
-        else if(state.coins>=item.price){ state.coins-=item.price; state.owned.push(item.id); if(item.cat==="goldset") state.equipped.goldset=item.id; else { state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("کڕدرا"); renderShop(); refreshMenus(); }
+        if(owned){ if(item.cat==="goldset") state.equipped.goldset=item.id; else { if(item.cat!=="mount") state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("لەبەرکرا"); renderShop(); refreshMenus(); }
+        else if(state.coins>=item.price){ state.coins-=item.price; state.owned.push(item.id); if(item.cat==="goldset") state.equipped.goldset=item.id; else { if(item.cat!=="mount") state.equipped.goldset=null; state.equipped[item.cat]=item.id; } saveState(); toast("کڕدرا"); renderShop(); refreshMenus(); }
         else toast("دراو بەش ناکات");
       };
       g.appendChild(d);
     });
   }
+
+  function renderQuests(){
+    const box = document.getElementById("questList"); box.innerHTML = "";
+    state.quests.forEach(q=>{
+      const prog = q.progress || 0;
+      const done = prog >= q.target;
+      const div = document.createElement("div"); div.className = "quest-item";
+      div.innerHTML = `<div><b>${q.title}</b><div style="font-size:12px;color:#b6cad4">${prog} / ${q.target} — خەڵات: ${q.reward} 🪙</div></div>`;
+      const btn = document.createElement("button");
+      btn.className = "btn " + (q.claimed ? "btn-dark" : done ? "btn-gold" : "btn-teal");
+      btn.textContent = q.claimed ? "وەرگیرا" : done ? "وەرگرتن" : "چالاک";
+      btn.onclick = ()=>{
+        if(q.claimed || !done) return;
+        q.claimed = true; state.coins += q.reward; state.rewards += q.reward;
+        saveState(); toast(`+${q.reward} 🪙 وەرگیرا!`); renderQuests(); refreshMenus();
+      };
+      div.appendChild(btn); box.appendChild(div);
+    });
+  }
+
   function renderLB(){ const b=document.getElementById("lbBody"); b.innerHTML=""; state.leaderboard.forEach((r,i)=>b.innerHTML+=`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.score}</td><td>${r.stage}</td><td>${r.coins}</td></tr>`); }
   function refreshMenus(){
     document.getElementById("playerNameInput").value=state.name;
     document.getElementById("menuCoins").textContent=state.coins;
     document.getElementById("menuRewards").textContent=state.rewards||0;
+    document.getElementById("menuMystery").textContent=state.mystery||0;
     document.getElementById("chooseMale").classList.toggle("active",state.gender==="male");
     document.getElementById("chooseFemale").classList.toggle("active",state.gender==="female");
     document.getElementById("charMale").classList.toggle("active",state.gender==="male");
     document.getElementById("charFemale").classList.toggle("active",state.gender==="female");
     document.getElementById("toggleSoundBtn").textContent=state.settings.sound?"چالاک":"کوژاوە";
+    document.getElementById("weatherSelect").value=state.settings.weather||"auto";
     document.getElementById("speedModeSelect").value=state.settings.speedMode;
     document.getElementById("touchModeSelect").value=state.settings.touchMode;
     const eq=state.equipped, fn=id=>(SHOP_ITEMS.find(x=>x.id===id)||{}).name||"هیچ";
-    document.getElementById("equippedSummary").innerHTML=`<b>جلە چالاکەکان:</b><span>زێڕین: ${eq.goldset?fn(eq.goldset):"ناچالاک"}</span><span>کراس: ${fn(eq.shirt)}</span><span>شەڕواڵ: ${fn(eq.pants)}</span><span>سەرپۆش: ${fn(eq.head)}</span><span>پشتێن: ${fn(eq.belt)}</span><span>پێڵاو: ${fn(eq.shoes)}</span>`;
+    document.getElementById("equippedSummary").innerHTML=`<b>جل و سواری چالاک:</b><span>سواری: ${fn(eq.mount)}</span><span>زێڕین: ${eq.goldset?fn(eq.goldset):"ناچالاک"}</span><span>کراس: ${fn(eq.shirt)}</span><span>شەڕواڵ: ${fn(eq.pants)}</span><span>سەرپۆش: ${fn(eq.head)}</span><span>پشتێن: ${fn(eq.belt)}</span><span>پێڵاو: ${fn(eq.shoes)}</span>`;
   }
   function togglePause(){ if(!running) return; paused=!paused; document.getElementById("pausePanel").style.display=paused?"flex":"none"; updateTouch(); }
   function setG(g){ state.gender=g; saveState(); refreshMenus(); }
@@ -496,6 +751,8 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
   document.getElementById("btnOverShop").onclick=()=>openShop("overPanel");
   document.getElementById("btnCloseShop").onclick=()=>{ hidePanels(); refreshMenus(); document.getElementById(retPanel).style.display="flex"; };
   document.querySelectorAll("#shopTabs .tab").forEach(t=>t.onclick=()=>{ document.querySelectorAll("#shopTabs .tab").forEach(x=>x.classList.remove("active")); t.classList.add("active"); activeCat=t.dataset.cat; renderShop(); });
+  document.getElementById("btnOpenQuests").onclick=()=>{ hidePanels(); renderQuests(); document.getElementById("questPanel").style.display="flex"; };
+  document.getElementById("btnCloseQuests").onclick=()=>{ hidePanels(); document.getElementById("menuPanel").style.display="flex"; };
   document.getElementById("btnOpenChar").onclick=()=>{ hidePanels(); refreshMenus(); document.getElementById("charPanel").style.display="flex"; };
   document.getElementById("btnCloseChar").onclick=()=>{ hidePanels(); document.getElementById("menuPanel").style.display="flex"; };
   document.getElementById("btnOpenLB").onclick=()=>{ hidePanels(); renderLB(); document.getElementById("lbPanel").style.display="flex"; };
@@ -506,6 +763,7 @@ button.btn{border:0;border-radius:11px;padding:10px 14px;font-size:14px;font-wei
   document.getElementById("btnCloseSettings").onclick=()=>{ hidePanels(); document.getElementById("menuPanel").style.display="flex"; };
   document.getElementById("toggleSoundBtn").onclick=()=>{ state.settings.sound=!state.settings.sound; saveState(); refreshMenus(); syncHUD(); };
   document.getElementById("btnMuteHud").onclick=()=>document.getElementById("toggleSoundBtn").click();
+  document.getElementById("weatherSelect").onchange=e=>{ state.settings.weather=e.target.value; saveState(); syncHUD(); };
   document.getElementById("speedModeSelect").onchange=e=>{ state.settings.speedMode=e.target.value; saveState(); };
   document.getElementById("touchModeSelect").onchange=e=>{ state.settings.touchMode=e.target.value; saveState(); updateTouch(); };
   document.getElementById("btnResetAll").onclick=()=>{ localStorage.removeItem(KEY); state=cloneDef(); saveState(); refreshMenus(); toast("گەڕێنرایەوە"); };
