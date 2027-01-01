@@ -6,75 +6,67 @@
 <title>ڕاکەری کورد PRO – RAKARI KURD PRO</title>
 <style>
 :root{
-  --bg1:#091722;
-  --bg2:#132a38;
-  --panel:rgba(13,29,39,.92);
+  --panel:rgba(16,24,30,.92);
   --gold:#d9ab47;
-  --gold2:#f3d485;
-  --text:#eef4f6;
-  --muted:#a6bcc6;
-  --accent:#1b7a68;
-  --danger:#c84b31;
+  --gold2:#f5d88c;
+  --text:#f2f5f7;
+  --muted:#b7c5cd;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:var(--bg1);color:var(--text);font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif;user-select:none}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1d1612;color:var(--text);font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif;user-select:none}
 #game{position:fixed;inset:0;width:100vw;height:100dvh;display:block;touch-action:none}
 
-/* HUD */
-#hud{position:fixed;top:10px;left:10px;right:10px;display:none;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;pointer-events:none;z-index:10}
-.hud-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{background:rgba(10,23,31,.78);backdrop-filter:blur(8px);border:1px solid rgba(217,171,71,.45);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:bold;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.hud-actions{display:flex;gap:6px;pointer-events:auto}
-.icon-btn{background:rgba(16,37,49,.88);color:var(--gold2);border:1px solid rgba(217,171,71,.5);border-radius:11px;padding:7px 11px;font-size:14px;font-weight:bold;cursor:pointer}
-.icon-btn:active{transform:scale(.95)}
+/* Temple-style HUD */
+#hud{position:fixed;top:12px;left:12px;right:12px;display:none;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10}
+.hud-left{display:flex;flex-direction:column;gap:6px}
+.hud-chip{background:linear-gradient(145deg,rgba(45,35,28,.92),rgba(20,17,15,.92));border:1.5px solid rgba(217,171,71,.7);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:bold;color:var(--gold2);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.hud-right{display:flex;gap:6px;pointer-events:auto}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(217,171,71,.75);background:rgba(28,22,18,.9);color:var(--gold2);font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.icon-btn:active{transform:scale(.94)}
 
-/* Controls */
+/* Mobile Controls */
 #controls{position:fixed;bottom:14px;left:14px;right:14px;display:none;justify-content:space-between;align-items:flex-end;direction:ltr;pointer-events:none;z-index:10}
 .ctrl-cluster{display:flex;gap:10px;pointer-events:auto}
-.ctrl-btn{width:68px;height:68px;border-radius:18px;border:1.5px solid rgba(243,212,133,.65);background:rgba(13,30,40,.72);color:#fff;font-size:22px;font-weight:bold;backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(0,0,0,.45);cursor:pointer;touch-action:none}
+.ctrl-btn{width:64px;height:64px;border-radius:18px;border:1.5px solid rgba(245,216,140,.7);background:rgba(24,19,15,.72);color:#fff;font-size:21px;font-weight:bold;backdrop-filter:blur(6px);cursor:pointer;touch-action:none}
 .ctrl-btn:active{transform:scale(.92);background:rgba(217,171,71,.35)}
 
-/* Panels / Modals */
-.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,13,19,.84);backdrop-filter:blur(8px);padding:14px;z-index:30;overflow-y:auto}
-.card{width:min(540px,100%);max-height:92dvh;overflow-y:auto;background:linear-gradient(165deg,#132b39,#0b1b25);border:1.5px solid rgba(217,171,71,.6);border-radius:22px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
-.card h1,.card h2{margin:0 0 8px;color:var(--gold2);text-align:center;letter-spacing:.3px}
+/* Panels */
+.panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,9,8,.84);backdrop-filter:blur(7px);padding:14px;z-index:30;overflow-y:auto}
+.card{width:min(540px,100%);max-height:92dvh;overflow-y:auto;background:linear-gradient(165deg,#2a211b,#151210);border:2px solid rgba(217,171,71,.72);border-radius:22px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.78)}
+.card h1,.card h2{margin:0 0 8px;color:var(--gold2);text-align:center}
 .card h1{font-size:26px}
 .card h2{font-size:21px}
 .sub{color:var(--muted);font-size:13px;text-align:center;margin:0 0 14px;line-height:1.7}
-
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-input[type="text"],select{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(217,171,71,.45);background:#091720;color:#fff;font-size:15px;outline:none}
-input[type="text"]:focus,select:focus{border-color:var(--gold2)}
-
-button.btn{border:0;border-radius:13px;padding:11px 16px;font-size:15px;font-weight:bold;cursor:pointer;transition:.14s transform,.14s opacity}
+input[type="text"],select{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(217,171,71,.5);background:#120f0d;color:#fff;font-size:15px;outline:none}
+button.btn{border:0;border-radius:13px;padding:11px 16px;font-size:15px;font-weight:bold;cursor:pointer}
 button.btn:active{transform:scale(.96)}
-.btn-gold{background:linear-gradient(135deg,#e2b857,#b88628);color:#131d24}
-.btn-teal{background:linear-gradient(135deg,#218c78,#145a4d);color:#fff}
-.btn-dark{background:#1b3545;color:#eef4f6;border:1px solid rgba(217,171,71,.35)}
+.btn-gold{background:linear-gradient(135deg,#e8c063,#b88524);color:#17130d}
+.btn-teal{background:linear-gradient(135deg,#257d6a,#155245);color:#fff}
+.btn-dark{background:#2a241f;color:#f2f5f7;border:1px solid rgba(217,171,71,.4)}
 .btn-danger{background:#9b3524;color:#fff}
-.choice{flex:1 1 130px;padding:12px;border-radius:14px;background:#0e2330;border:2px solid rgba(217,171,71,.35);color:#fff;font-weight:bold;cursor:pointer}
-.choice.active{border-color:var(--gold2);background:#1b4354;box-shadow:0 0 0 2px rgba(243,212,133,.25)}
+.choice{flex:1 1 130px;padding:12px;border-radius:14px;background:#1c1714;border:2px solid rgba(217,171,71,.35);color:#fff;font-weight:bold;cursor:pointer}
+.choice.active{border-color:var(--gold2);background:#33281d;box-shadow:0 0 0 2px rgba(245,216,140,.25)}
 
 /* Shop */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
-.tab{padding:7px 12px;border-radius:10px;background:#0d212d;border:1px solid rgba(217,171,71,.3);color:var(--muted);font-size:13px;font-weight:bold;cursor:pointer}
-.tab.active{background:var(--gold);color:#131d24;border-color:var(--gold2)}
+.tab{padding:7px 12px;border-radius:10px;background:#1c1714;border:1px solid rgba(217,171,71,.35);color:var(--muted);font-size:13px;font-weight:bold;cursor:pointer}
+.tab.active{background:var(--gold);color:#17130d}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.item{background:#0b1d28;border:1px solid rgba(217,171,71,.3);border-radius:14px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.item.equipped{border-color:#4cd4a8;box-shadow:0 0 0 1px rgba(76,212,168,.4)}
+.item{background:#161210;border:1px solid rgba(217,171,71,.32);border-radius:14px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.item.equipped{border-color:#53d4a7}
 .item-top{display:flex;align-items:center;gap:8px}
 .swatch{width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.35);flex-shrink:0}
-.item-name{font-size:14px;font-weight:bold}
+.item-name{font-size:13px;font-weight:bold}
 .item-cat{font-size:11px;color:var(--muted)}
 .item-price{font-size:13px;color:var(--gold2);font-weight:bold}
 .item button{width:100%;padding:7px;border-radius:9px;border:0;font-weight:bold;font-size:12px;cursor:pointer}
 
-/* Leaderboard & Settings */
 .lb-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
-.lb-table th,.lb-table td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.09);text-align:right}
+.lb-table th,.lb-table td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right}
 .lb-table th{color:var(--gold2)}
-.setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b1d28;padding:10px 12px;border-radius:12px;margin:7px 0;border:1px solid rgba(217,171,71,.22)}
-.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#102938;color:var(--gold2);border:1px solid var(--gold);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:bold;z-index:60;display:none;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#171310;padding:10px 12px;border-radius:12px;margin:7px 0;border:1px solid rgba(217,171,71,.25)}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#231b15;color:var(--gold2);border:1px solid var(--gold);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:bold;z-index:60;display:none}
 </style>
 </head>
 <body>
@@ -82,17 +74,14 @@ button.btn:active{transform:scale(.96)}
 <canvas id="game"></canvas>
 
 <div id="hud">
-  <div class="hud-group">
-    <div class="chip">👤 <span id="hudName">یاریزان</span></div>
-    <div class="chip">⭐ <span id="hudScore">0</span></div>
-    <div class="chip">🪙 <span id="hudCoins">0</span></div>
-    <div class="chip">❤️ <span id="hudLives">3</span></div>
-    <div class="chip">🏔️ قۆناغ <span id="hudStage">1</span></div>
+  <div class="hud-left">
+    <div class="hud-chip">⭐ <span id="hudScore">0</span> &nbsp;|&nbsp; 🪙 <span id="hudCoins">0</span></div>
+    <div class="hud-chip">❤️ <span id="hudLives">3</span> &nbsp;|&nbsp; 🏔️ قۆناغ <span id="hudStage">1</span> &nbsp;|&nbsp; 👤 <span id="hudName">یاریزان</span></div>
   </div>
-  <div class="hud-actions">
+  <div class="hud-right">
     <button class="icon-btn" id="btnMuteHud" title="دەنگ">🔊</button>
-    <button class="icon-btn" id="btnPauseHud" title="وەستان">⏸️</button>
     <button class="icon-btn" id="btnShopHud" title="دوکان">🛍️</button>
+    <button class="icon-btn" id="btnPauseHud" title="وەستان">⏸️</button>
   </div>
 </div>
 
@@ -109,84 +98,74 @@ button.btn:active{transform:scale(.96)}
 
 <div class="toast" id="toast"></div>
 
-<!-- Main Menu / Character Select -->
+<!-- Main Menu -->
 <div class="panel" id="menuPanel">
   <div class="card">
     <h1>🏔️ ڕاکەری کورد PRO</h1>
-    <p class="sub">RAKARI KURD PRO — گەشتی ڕاکردن بەناو شاخ، گوند و ڕێگاکانی کوردستاندا</p>
-
+    <p class="sub">RAKARI KURD PRO — ڕاکردنی سێ ڕەهەندی بەسەر پرد و ڕێگا بەردینەکانی کوردستاندا</p>
     <label style="font-size:13px;color:var(--gold2);font-weight:bold">ناوی یاریزان:</label>
     <input type="text" id="playerNameInput" maxlength="20" placeholder="ناوەکەت بنووسە..." style="margin:6px 0 12px">
-
     <div class="row">
-      <button class="choice" id="chooseMale">🧑 کوڕی کورد (جل‌وبەرگی کوردی)</button>
-      <button class="choice" id="chooseFemale">👩 کچی کورد (جل‌وبەرگی کوردی)</button>
+      <button class="choice" id="chooseMale">🧑 کوڕی کورد</button>
+      <button class="choice" id="chooseFemale">👩 کچی کورد</button>
     </div>
-
     <div class="row" style="margin-top:14px">
       <button class="btn btn-gold" id="btnStart" style="flex:1 1 180px">▶️ دەستپێکردنی یاری</button>
       <button class="btn btn-teal" id="btnOpenShop" style="flex:1 1 130px">🛍️ دوکان</button>
     </div>
-
     <div class="row">
       <button class="btn btn-dark" id="btnOpenChar" style="flex:1">🎭 کارەکتەر</button>
       <button class="btn btn-dark" id="btnOpenLB" style="flex:1">🏆 باشترینەکان</button>
       <button class="btn btn-dark" id="btnOpenSettings" style="flex:1">⚙️ ڕێکخستن</button>
     </div>
-
     <p class="sub" style="margin-top:12px;margin-bottom:0">
-      کۆنترۆڵ: ← → گۆڕینی هێڵ، ↑ / Space بازدان، ↓ خلیسکان | دراوی کۆکراوە: <b id="menuCoins">0</b> 🪙
+      کۆنترۆڵ: ← → گۆڕینی هێڵ، ↑ / Space بازدان، ↓ خلیسکان | دراو: <b id="menuCoins">0</b> 🪙
     </p>
   </div>
 </div>
 
-<!-- Shop Modal -->
+<!-- Shop -->
 <div class="panel" id="shopPanel" style="display:none">
   <div class="card">
     <h2>🛍️ دوکانی جل‌وبەرگی کوردی</h2>
     <p class="sub">دراوی بەردەست: <b id="shopCoins" style="color:var(--gold2)">0</b> 🪙</p>
-
     <div class="tabs" id="shopTabs">
       <button class="tab active" data-cat="all">هەموو</button>
       <button class="tab" data-cat="shirt">کراس</button>
       <button class="tab" data-cat="pants">شەڕواڵ</button>
-      <button class="tab" data-cat="head">جامانە / سەرپۆش</button>
+      <button class="tab" data-cat="head">جامانە / لەچک</button>
       <button class="tab" data-cat="belt">پشتێن</button>
       <button class="tab" data-cat="shoes">پێڵاو</button>
     </div>
-
     <div class="shop-grid" id="shopGrid"></div>
-
     <div class="row" style="margin-top:14px">
       <button class="btn btn-gold" id="btnCloseShop" style="flex:1">گەڕانەوە</button>
     </div>
   </div>
 </div>
 
-<!-- Character Modal -->
+<!-- Character -->
 <div class="panel" id="charPanel" style="display:none">
   <div class="card">
-    <h2>🎭 هەڵبژاردنی کارەکتەر و جل</h2>
+    <h2>🎭 کارەکتەر و جل‌وبەرگ</h2>
     <div class="row">
       <button class="choice" id="charMale">🧑 کوڕی کورد</button>
       <button class="choice" id="charFemale">👩 کچی کورد</button>
     </div>
     <div id="equippedSummary" class="setting-row" style="flex-direction:column;align-items:flex-start"></div>
     <div class="row">
-      <button class="btn btn-teal" id="charToShop" style="flex:1">🛍️ چوون بۆ دوکان</button>
+      <button class="btn btn-teal" id="charToShop" style="flex:1">🛍️ دوکان</button>
       <button class="btn btn-gold" id="btnCloseChar" style="flex:1">پاشەکەوت و داخستن</button>
     </div>
   </div>
 </div>
 
-<!-- Leaderboard Modal -->
+<!-- Leaderboard -->
 <div class="panel" id="lbPanel" style="display:none">
   <div class="card">
     <h2>🏆 لیستی باشترین یاریزانان</h2>
     <table class="lb-table">
-      <thead>
-        <tr><th>#</th><th>ناو</th><th>خاڵ</th><th>قۆناغ</th><th>دراو</th></tr>
-      </thead>
+      <thead><tr><th>#</th><th>ناو</th><th>خاڵ</th><th>قۆناغ</th><th>دراو</th></tr></thead>
       <tbody id="lbBody"></tbody>
     </table>
     <div class="row">
@@ -196,25 +175,19 @@ button.btn:active{transform:scale(.96)}
   </div>
 </div>
 
-<!-- Settings Modal -->
+<!-- Settings -->
 <div class="panel" id="settingsPanel" style="display:none">
   <div class="card">
-    <h2>⚙️ ڕێکخستنەکانی یاری</h2>
-
+    <h2>⚙️ ڕێکخستن</h2>
+    <div class="setting-row"><span>🔊 دەنگ و مۆسیقا</span><button class="btn btn-dark" id="toggleSoundBtn">چالاک</button></div>
     <div class="setting-row">
-      <span>🔊 دەنگ و مۆسیقا</span>
-      <button class="btn btn-dark" id="toggleSoundBtn">چالاک</button>
-    </div>
-
-    <div class="setting-row">
-      <span>🐢 ئاستی خێرایی سەرەتا</span>
+      <span>🐢 خێرایی سەرەتا</span>
       <select id="speedModeSelect" style="width:160px">
-        <option value="calm">هێمن (پێشنیارکراو)</option>
+        <option value="calm">هێمن</option>
         <option value="normal">مامناوەند</option>
         <option value="fast">خێرا</option>
       </select>
     </div>
-
     <div class="setting-row">
       <span>📱 دوگمەکانی مۆبایل</span>
       <select id="touchModeSelect" style="width:160px">
@@ -223,39 +196,38 @@ button.btn:active{transform:scale(.96)}
         <option value="off">شاراوە</option>
       </select>
     </div>
-
     <div class="row" style="margin-top:14px">
-      <button class="btn btn-danger" id="btnResetAll">سڕینەوەی هەموو داتاکان</button>
+      <button class="btn btn-danger" id="btnResetAll">سڕینەوەی داتاکان</button>
       <button class="btn btn-gold" id="btnCloseSettings" style="flex:1">داخستن</button>
     </div>
   </div>
 </div>
 
-<!-- Pause Modal -->
+<!-- Pause -->
 <div class="panel" id="pausePanel" style="display:none">
   <div class="card">
-    <h2>⏸️ یاری وەستێنراوە</h2>
+    <h2>⏸️ وەستێنراوە</h2>
     <div class="row">
       <button class="btn btn-gold" id="btnResume" style="flex:1">▶️ بەردەوامبوون</button>
       <button class="btn btn-teal" id="btnPauseShop" style="flex:1">🛍️ دوکان</button>
     </div>
     <div class="row">
       <button class="btn btn-dark" id="btnRestartPause" style="flex:1">🔄 دەستپێکردنەوە</button>
-      <button class="btn btn-danger" id="btnExitMenu" style="flex:1">🏠 شاشەی سەرەکی</button>
+      <button class="btn btn-danger" id="btnExitMenu" style="flex:1">🏠 سەرەکی</button>
     </div>
   </div>
 </div>
 
-<!-- Game Over Modal -->
+<!-- Game Over -->
 <div class="panel" id="overPanel" style="display:none">
   <div class="card">
     <h1>🏁 کۆتایی گەشت</h1>
     <p class="sub" id="overPlayer">یاریزان</p>
-    <div class="setting-row"><span>⭐ کۆی خاڵ</span><b id="finalScore">0</b></div>
-    <div class="setting-row"><span>🪙 دراوی کۆکراوە</span><b id="finalCoins">0</b></div>
-    <div class="setting-row"><span>🏔️ بەرزترین قۆناغ</span><b id="finalStage">1</b></div>
+    <div class="setting-row"><span>⭐ خاڵ</span><b id="finalScore">0</b></div>
+    <div class="setting-row"><span>🪙 دراو</span><b id="finalCoins">0</b></div>
+    <div class="setting-row"><span>🏔️ قۆناغ</span><b id="finalStage">1</b></div>
     <div class="row" style="margin-top:12px">
-      <button class="btn btn-gold" id="btnPlayAgain" style="flex:1">🔄 دووبارە ڕاکردن</button>
+      <button class="btn btn-gold" id="btnPlayAgain" style="flex:1">🔄 دووبارە</button>
       <button class="btn btn-teal" id="btnOverShop" style="flex:1">🛍️ دوکان</button>
     </div>
     <div class="row">
@@ -267,52 +239,37 @@ button.btn:active{transform:scale(.96)}
 
 <script>
 (() => {
-  const STORAGE_KEY = "rakari_kurd_pro_v2";
+  const STORAGE_KEY = "rakari_kurd_pro_temple_v1";
 
   const SHOP_ITEMS = [
-    // کراس
-    { id:"shirt_classic", cat:"shirt", name:"کراسی کوردی سەوزی هەورامان", price:0, color:"#1d6f5f", accent:"#2e9e86" },
-    { id:"shirt_royal", cat:"shirt", name:"کراسی شازادەیی نیلی تۆخ", price:180, color:"#234469", accent:"#3b6ea5" },
-    { id:"shirt_crimson", cat:"shirt", name:"کراسی سووری سۆرانی", price:320, color:"#8c2d38", accent:"#c44956" },
-    { id:"shirt_gold", cat:"shirt", name:"کراسی زێڕین و قاوەیی", price:550, color:"#6e4b2a", accent:"#d4a34a" },
-    // شەڕواڵ
-    { id:"pants_dark", cat:"pants", name:"شەڕواڵی کوردی ڕەشی ڕێک", price:0, color:"#232a31", accent:"#38424d" },
-    { id:"pants_olive", cat:"pants", name:"شەڕواڵی زەیتوونی شاخاوی", price:160, color:"#3a4d3b", accent:"#587359" },
-    { id:"pants_slate", cat:"pants", name:"شەڕواڵی خۆڵەمێشی سینەمایی", price:300, color:"#333c4a", accent:"#536278" },
-    // جامانە / سەرپۆش
-    { id:"head_default", cat:"head", name:"سەرپۆشی نەریتی سادە", price:0, color:"#d8d2c5", accent:"#8c2d38" },
-    { id:"head_jamana", cat:"head", name:"جامانەی ڕەش و سپی کوردی", price:220, color:"#ece8df", accent:"#181c20" },
-    { id:"head_scarf_silk", cat:"head", name:"لەچکی ئاوریشمی مۆر و زێڕ", price:360, color:"#5c2c52", accent:"#e2b857" },
-    // پشتێن
-    { id:"belt_gold", cat:"belt", name:"پشتێنی زێڕی نەخشدار", price:0, color:"#cfa03a", accent:"#7a5514" },
-    { id:"belt_leather", cat:"belt", name:"پشتێنی چەرمی قاوەیی تۆخ", price:150, color:"#593622", accent:"#b6834e" },
-    { id:"belt_silver", cat:"belt", name:"پشتێنی زیوی ڕەسەن", price:280, color:"#aeb8c2", accent:"#5d6873" },
-    // پێڵاو
-    { id:"shoes_boot", cat:"shoes", name:"پێڵاوی شاخاویی قاوەیی", price:0, color:"#3c291e", accent:"#6e4c36" },
-    { id:"shoes_klash", cat:"shoes", name:"کڵاشی هەورامی سپی و ڕێک", price:260, color:"#dfd8c8", accent:"#3a2d24" },
-    { id:"shoes_pro", cat:"shoes", name:"پێڵاوی ڕاکردنی ڕەشی پۆڵایی", price:420, color:"#1d2227", accent:"#d9ab47" }
+    { id:"shirt_classic", cat:"shirt", name:"کراسی کوردی سەوزی هەورامان", price:0, color:"#246b5a", accent:"#46a38a" },
+    { id:"shirt_royal", cat:"shirt", name:"کراسی شازادەیی نیلی", price:180, color:"#27496d", accent:"#4c7fb5" },
+    { id:"shirt_crimson", cat:"shirt", name:"کراسی سووری سۆرانی", price:320, color:"#8c2d38", accent:"#c85360" },
+    { id:"shirt_gold", cat:"shirt", name:"کراسی زێڕین و قاوەیی", price:550, color:"#6d4a29", accent:"#dfb052" },
+    { id:"pants_dark", cat:"pants", name:"شەڕواڵی کوردی ڕەش", price:0, color:"#252321", accent:"#46403a" },
+    { id:"pants_olive", cat:"pants", name:"شەڕواڵی زەیتوونی", price:160, color:"#3d523a", accent:"#63825e" },
+    { id:"pants_slate", cat:"pants", name:"شەڕواڵی بەردینی", price:300, color:"#37424d", accent:"#5c6d7d" },
+    { id:"head_default", cat:"head", name:"سەرپۆشی نەریتی", price:0, color:"#e5dec9", accent:"#9c3b2b" },
+    { id:"head_jamana", cat:"head", name:"جامانەی ڕەش و سپی", price:220, color:"#f2eee4", accent:"#171717" },
+    { id:"head_scarf_silk", cat:"head", name:"لەچکی ئاوریشمی مۆر", price:360, color:"#68325d", accent:"#e8c063" },
+    { id:"belt_gold", cat:"belt", name:"پشتێنی زێڕین", price:0, color:"#d4a33a", accent:"#7a5514" },
+    { id:"belt_leather", cat:"belt", name:"پشتێنی چەرم", price:150, color:"#5c3723", accent:"#bd8851" },
+    { id:"belt_silver", cat:"belt", name:"پشتێنی زیوی", price:280, color:"#b7c2cc", accent:"#5f6b75" },
+    { id:"shoes_boot", cat:"shoes", name:"پێڵاوی شاخاوی", price:0, color:"#3b281e", accent:"#74503a" },
+    { id:"shoes_klash", cat:"shoes", name:"کڵاشی هەورامی", price:260, color:"#e6dfd1", accent:"#3a2d24" },
+    { id:"shoes_pro", cat:"shoes", name:"پێڵاوی ڕاکردنی ڕەش", price:420, color:"#1b1f24", accent:"#d9ab47" }
   ];
 
   const DEFAULT_STATE = {
     name: "یاریزان",
     gender: "male",
-    coins: 120,
+    coins: 150,
     owned: ["shirt_classic","pants_dark","head_default","belt_gold","shoes_boot"],
-    equipped: {
-      shirt: "shirt_classic",
-      pants: "pants_dark",
-      head: "head_default",
-      belt: "belt_gold",
-      shoes: "shoes_boot"
-    },
-    settings: {
-      sound: true,
-      speedMode: "calm", // calm | normal | fast
-      touchMode: "auto"  // auto | on | off
-    },
+    equipped: { shirt:"shirt_classic", pants:"pants_dark", head:"head_default", belt:"belt_gold", shoes:"shoes_boot" },
+    settings: { sound:true, speedMode:"calm", touchMode:"auto" },
     leaderboard: [
-      { name:"ئاراس", score:1450, stage:4, coins:95 },
-      { name:"شیلان", score:980, stage:3, coins:60 },
+      { name:"ئاراس", score:1520, stage:4, coins:110 },
+      { name:"شیلان", score:980, stage:3, coins:65 },
       { name:"دارا", score:620, stage:2, coins:40 }
     ]
   };
@@ -321,39 +278,33 @@ button.btn:active{transform:scale(.96)}
     try{
       const raw = localStorage.getItem(STORAGE_KEY);
       if(!raw) return structuredClone(DEFAULT_STATE);
-      const parsed = JSON.parse(raw);
+      const p = JSON.parse(raw);
       return {
         ...structuredClone(DEFAULT_STATE),
-        ...parsed,
-        equipped: { ...DEFAULT_STATE.equipped, ...(parsed.equipped || {}) },
-        settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-        owned: Array.isArray(parsed.owned) ? [...new Set([...DEFAULT_STATE.owned, ...parsed.owned])] : [...DEFAULT_STATE.owned],
-        leaderboard: Array.isArray(parsed.leaderboard) ? parsed.leaderboard.slice(0,10) : [...DEFAULT_STATE.leaderboard]
+        ...p,
+        equipped: { ...DEFAULT_STATE.equipped, ...(p.equipped || {}) },
+        settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) },
+        owned: Array.isArray(p.owned) ? [...new Set([...DEFAULT_STATE.owned, ...p.owned])] : [...DEFAULT_STATE.owned],
+        leaderboard: Array.isArray(p.leaderboard) ? p.leaderboard.slice(0,10) : [...DEFAULT_STATE.leaderboard]
       };
-    }catch{
-      return structuredClone(DEFAULT_STATE);
-    }
+    }catch{ return structuredClone(DEFAULT_STATE); }
   }
 
   let state = loadState();
-  function saveState(){
-    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch{}
-  }
+  function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch{} }
 
-  // Toast
   let toastTimer = null;
   function toast(msg){
     const el = document.getElementById("toast");
     el.textContent = msg;
     el.style.display = "block";
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(()=> el.style.display = "none", 2200);
+    toastTimer = setTimeout(()=> el.style.display = "none", 2100);
   }
 
-  // Web Audio Sound Engine
+  // Audio
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let audioCtx = null;
-  let bgmTimer = null;
+  let audioCtx = null, bgmTimer = null;
   function ensureAudio(){
     if(!state.settings.sound) return null;
     if(!audioCtx && AudioCtx) audioCtx = new AudioCtx();
@@ -376,29 +327,27 @@ button.btn:active{transform:scale(.96)}
     osc.start(t);
     osc.stop(t + dur + 0.02);
   }
-  function sfxJump(){ playTone(320,.14,"triangle",.09); playTone(520,.12,"sine",.06,.05); }
-  function sfxSlide(){ playTone(210,.16,"sawtooth",.045); }
-  function sfxCoin(){ playTone(880,.08,"sine",.08); playTone(1320,.12,"triangle",.07,.06); }
-  function sfxHit(){ playTone(150,.22,"sawtooth",.11); playTone(95,.25,"square",.07,.08); }
-
+  function sfxJump(){ playTone(320,.14,"triangle",.09); playTone(540,.12,"sine",.06,.05); }
+  function sfxSlide(){ playTone(200,.16,"sawtooth",.045); }
+  function sfxCoin(){ playTone(920,.08,"sine",.08); playTone(1380,.12,"triangle",.07,.06); }
+  function sfxHit(){ playTone(145,.22,"sawtooth",.11); playTone(90,.25,"square",.07,.08); }
   function startBGM(){
     stopBGM();
     if(!state.settings.sound) return;
-    const notes = [220, 246.94, 293.66, 329.63, 293.66, 220, 196, 220];
+    const notes = [220,246.94,293.66,329.63,293.66,220,196,220];
     let step = 0;
     bgmTimer = setInterval(()=>{
       if(!running || paused || !state.settings.sound) return;
-      playTone(notes[step % notes.length], .22, "sine", .024);
+      playTone(notes[step % notes.length], .22, "sine", .022);
       step++;
     }, 340);
   }
   function stopBGM(){ clearInterval(bgmTimer); bgmTimer = null; }
 
-  // Canvas Setup
+  // Canvas
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
-  let W = 0, H = 0, dpr = 1;
-  let roadTop = 0, roadBottom = 0;
+  let W = 0, H = 0, dpr = 1, horizonY = 0, groundY = 0;
 
   function resize(){
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -407,98 +356,33 @@ button.btn:active{transform:scale(.96)}
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    roadTop = Math.max(H * 0.54, 260);
-    roadBottom = H - 24;
+    horizonY = Math.max(H * 0.34, 175);
+    groundY = H - 16;
     updateTouchVisibility();
   }
   window.addEventListener("resize", resize);
 
-  // Game State
-  let running = false;
-  let paused = false;
-  let frame = 0;
-  let score = 0;
-  let runCoins = 0;
-  let lives = 3;
-  let stage = 1;
-  let invuln = 0;
-  let screenShake = 0;
+  let running = false, paused = false, frame = 0, score = 0, runCoins = 0, lives = 3, stage = 1, invuln = 0, shake = 0;
+  const lanes = [-0.62, 0, 0.62];
+  const player = { lane:1, laneX:0, y:0, vy:0, grounded:true, slideTimer:0, runPhase:0, tilt:0 };
+  let obstacles = [], coins = [], particles = [], spawnCooldown = 60;
 
-  const lanes = [-0.62, 0, 0.62]; // normalized lane positions on road
-  const player = {
-    lane: 1,
-    laneX: 0,
-    y: 0,
-    vy: 0,
-    grounded: true,
-    slideTimer: 0,
-    runPhase: 0,
-    tilt: 0
-  };
-
-  let obstacles = [];
-  let coins = [];
-  let particles = [];
-  let clouds = [];
-  let villages = [];
-  let spawnCooldown = 55;
-
-  function getSpeedMultiplier(){
-    const base = state.settings.speedMode === "fast" ? 1.28 : state.settings.speedMode === "normal" ? 1.05 : 0.78;
-    const stageBoost = Math.min(1.65, (stage - 1) * 0.11);
-    return base + stageBoost;
+  function getSpeedMult(){
+    const base = state.settings.speedMode === "fast" ? 1.25 : state.settings.speedMode === "normal" ? 1.02 : 0.76;
+    return base + Math.min(1.6, (stage - 1) * 0.11);
   }
-
-  function laneToX(laneFloat){
-    const roadWidth = Math.min(W * 0.88, 760);
-    const center = W * 0.5;
-    return center + laneFloat * (roadWidth * 0.34);
-  }
-
-  function initScenery(){
-    clouds = Array.from({length:6}, (_,i)=>({
-      x: (W/5)*i + Math.random()*120,
-      y: 45 + Math.random()*110,
-      w: 90 + Math.random()*90,
-      speed: 0.25 + Math.random()*0.25
-    }));
-    villages = Array.from({length:8}, (_,i)=>({
-      x: i * 240,
-      side: i % 2 === 0 ? -1 : 1,
-      h: 28 + Math.random()*22
-    }));
-  }
+  function lerp(a,b,t){ return a + (b - a) * t; }
+  function getItem(cat){ return SHOP_ITEMS.find(x=>x.id === state.equipped[cat]) || SHOP_ITEMS.find(x=>x.cat === cat); }
 
   function startGame(){
-    const nameVal = document.getElementById("playerNameInput").value.trim();
-    if(nameVal) state.name = nameVal;
+    const v = document.getElementById("playerNameInput").value.trim();
+    if(v) state.name = v;
     saveState();
-
     hideAllPanels();
-    running = true;
-    paused = false;
-    frame = 0;
-    score = 0;
-    runCoins = 0;
-    lives = 3;
-    stage = 1;
-    invuln = 0;
-    screenShake = 0;
-    obstacles = [];
-    coins = [];
-    particles = [];
-    spawnCooldown = 65;
-
-    player.lane = 1;
-    player.laneX = 0;
-    player.y = 0;
-    player.vy = 0;
-    player.grounded = true;
-    player.slideTimer = 0;
-    player.runPhase = 0;
-    player.tilt = 0;
-
-    initScenery();
+    running = true; paused = false;
+    frame = 0; score = 0; runCoins = 0; lives = 3; stage = 1; invuln = 0; shake = 0;
+    obstacles = []; coins = []; particles = []; spawnCooldown = 65;
+    player.lane = 1; player.laneX = 0; player.y = 0; player.vy = 0; player.grounded = true; player.slideTimer = 0; player.runPhase = 0; player.tilt = 0;
     document.getElementById("hud").style.display = "flex";
     updateTouchVisibility();
     syncHUD();
@@ -506,21 +390,12 @@ button.btn:active{transform:scale(.96)}
   }
 
   function endGame(){
-    running = false;
-    paused = false;
-    stopBGM();
+    running = false; paused = false; stopBGM();
     state.coins += runCoins;
-    state.leaderboard.push({
-      name: state.name || "یاریزان",
-      score: Math.floor(score),
-      stage,
-      coins: runCoins,
-      date: new Date().toISOString().slice(0,10)
-    });
+    state.leaderboard.push({ name:state.name || "یاریزان", score:Math.floor(score), stage, coins:runCoins });
     state.leaderboard.sort((a,b)=> b.score - a.score);
     state.leaderboard = state.leaderboard.slice(0,10);
     saveState();
-
     document.getElementById("hud").style.display = "none";
     document.getElementById("controls").style.display = "none";
     document.getElementById("overPlayer").textContent = `${state.name} — ${state.gender === "female" ? "کچی کورد" : "کوڕی کورد"}`;
@@ -531,33 +406,9 @@ button.btn:active{transform:scale(.96)}
     refreshMenus();
   }
 
-  // Controls
-  function moveLane(delta){
-    if(!running || paused) return;
-    const next = Math.max(0, Math.min(2, player.lane + delta));
-    if(next !== player.lane){
-      player.lane = next;
-      player.tilt = delta * 0.16;
-      playTone(260, .06, "sine", .04);
-    }
-  }
-  function jump(){
-    if(!running || paused) return;
-    if(player.grounded){
-      player.vy = -13.2;
-      player.grounded = false;
-      player.slideTimer = 0;
-      sfxJump();
-    }
-  }
-  function slide(){
-    if(!running || paused) return;
-    if(!player.grounded){
-      player.vy = Math.max(player.vy, 9);
-    }
-    player.slideTimer = 34;
-    sfxSlide();
-  }
+  function moveLane(d){ if(!running || paused) return; const n = Math.max(0, Math.min(2, player.lane + d)); if(n !== player.lane){ player.lane = n; player.tilt = d * 0.14; playTone(260,.06,"sine",.04); } }
+  function jump(){ if(!running || paused) return; if(player.grounded){ player.vy = -13.2; player.grounded = false; player.slideTimer = 0; sfxJump(); } }
+  function slide(){ if(!running || paused) return; if(!player.grounded) player.vy = Math.max(player.vy, 9); player.slideTimer = 34; sfxSlide(); }
 
   window.addEventListener("keydown", e=>{
     if(!running || paused) return;
@@ -568,26 +419,17 @@ button.btn:active{transform:scale(.96)}
     else if(e.code === "Escape" || e.code === "KeyP") togglePause();
   });
 
-  let touchStartX = 0, touchStartY = 0;
-  canvas.addEventListener("touchstart", e=>{
-    if(!e.touches.length) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, {passive:true});
+  let tsX = 0, tsY = 0;
+  canvas.addEventListener("touchstart", e=>{ if(!e.touches.length) return; tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; }, {passive:true});
   canvas.addEventListener("touchend", e=>{
     if(!e.changedTouches.length || !running || paused) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)){
-      moveLane(dx > 0 ? 1 : -1);
-    }else if(dy < -36) jump();
+    const dx = e.changedTouches[0].clientX - tsX, dy = e.changedTouches[0].clientY - tsY;
+    if(Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) moveLane(dx > 0 ? 1 : -1);
+    else if(dy < -36) jump();
     else if(dy > 36) slide();
   }, {passive:true});
 
-  function bindBtn(id, fn){
-    const el = document.getElementById(id);
-    el.addEventListener("pointerdown", e=>{ e.preventDefault(); fn(); });
-  }
+  function bindBtn(id, fn){ document.getElementById(id).addEventListener("pointerdown", e=>{ e.preventDefault(); fn(); }); }
   bindBtn("btnLeft", ()=>moveLane(-1));
   bindBtn("btnRight", ()=>moveLane(1));
   bindBtn("btnJump", jump);
@@ -596,441 +438,242 @@ button.btn:active{transform:scale(.96)}
   function updateTouchVisibility(){
     const ctrl = document.getElementById("controls");
     if(!running || paused){ ctrl.style.display = "none"; return; }
-    const mode = state.settings.touchMode;
+    const m = state.settings.touchMode;
     const isTouch = matchMedia("(pointer: coarse)").matches || W < 820;
-    ctrl.style.display = (mode === "on" || (mode === "auto" && isTouch)) ? "flex" : "none";
+    ctrl.style.display = (m === "on" || (m === "auto" && isTouch)) ? "flex" : "none";
   }
 
-  // Spawning
   function spawnWave(){
     const lane = Math.floor(Math.random()*3);
-    const roll = Math.random();
-    const kind = roll < 0.42 ? "rock" : roll < 0.75 ? "barricade" : "arch";
-    obstacles.push({
-      lane,
-      z: 1.0, // 1 = horizon, 0 = player
-      kind,
-      hit: false
-    });
-    // Coins in same or adjacent lane
+    const r = Math.random();
+    const kind = r < 0.42 ? "pillar" : r < 0.75 ? "stone" : "arch";
+    obstacles.push({ lane, z:1.0, kind, hit:false });
     const coinLane = Math.random() < 0.5 ? lane : Math.floor(Math.random()*3);
-    for(let i=0;i<3;i++){
-      coins.push({
-        lane: coinLane,
-        z: 1.08 + i * 0.08,
-        air: kind === "arch" && i === 1,
-        taken: false
-      });
-    }
+    for(let i=0;i<3;i++) coins.push({ lane:coinLane, z:1.08 + i*0.08, air:kind==="arch" && i===1, taken:false });
   }
 
-  function spawnBurst(x, y, color, count=10){
+  function spawnBurst(x, y, color, count=12){
     for(let i=0;i<count;i++){
-      const a = Math.random()*Math.PI*2;
-      const sp = 1.5 + Math.random()*4;
-      particles.push({
-        x, y,
-        vx: Math.cos(a)*sp,
-        vy: Math.sin(a)*sp - 1.5,
-        life: 24 + Math.random()*14,
-        color
-      });
+      const a = Math.random()*Math.PI*2, sp = 1.5 + Math.random()*4;
+      particles.push({ x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 1.5, life:24 + Math.random()*14, color });
     }
   }
 
-  // Drawing Helpers
-  function getItem(cat){
-    const id = state.equipped[cat];
-    return SHOP_ITEMS.find(x=>x.id === id) || SHOP_ITEMS.find(x=>x.cat === cat);
-  }
-
-  function drawSkyAndMountains(){
-    // Sky gradient (shifts subtly per stage)
-    const sky = ctx.createLinearGradient(0,0,0,roadTop);
+  // Temple Run 2 inspired environment
+  function drawTempleBackdrop(){
+    const sky = ctx.createLinearGradient(0,0,0,horizonY);
     if(stage % 3 === 1){
-      sky.addColorStop(0,"#1c4966");
-      sky.addColorStop(0.55,"#5d92a8");
-      sky.addColorStop(1,"#e6cfa3");
+      sky.addColorStop(0,"#395d7a"); sky.addColorStop(0.55,"#d99b66"); sky.addColorStop(1,"#f7d699");
     }else if(stage % 3 === 2){
-      sky.addColorStop(0,"#1f334d");
-      sky.addColorStop(0.55,"#8c6d62");
-      sky.addColorStop(1,"#f0be7d");
+      sky.addColorStop(0,"#294a63"); sky.addColorStop(0.55,"#8fb6c9"); sky.addColorStop(1,"#e8f1f5");
     }else{
-      sky.addColorStop(0,"#0d2333");
-      sky.addColorStop(0.55,"#2a5c6b");
-      sky.addColorStop(1,"#c7b08a");
+      sky.addColorStop(0,"#243547"); sky.addColorStop(0.55,"#b57a54"); sky.addColorStop(1,"#f0c58b");
     }
     ctx.fillStyle = sky;
-    ctx.fillRect(0,0,W,roadTop+10);
+    ctx.fillRect(0,0,W,horizonY+8);
 
-    // Sun
-    ctx.fillStyle = "rgba(255,232,175,.85)";
-    ctx.beginPath();
-    ctx.arc(W*0.78, roadTop*0.36, Math.min(W,H)*0.055, 0, Math.PI*2);
-    ctx.fill();
-
-    // Clouds
-    ctx.fillStyle = "rgba(255,248,236,.32)";
-    clouds.forEach(c=>{
-      ctx.beginPath();
-      ctx.ellipse(c.x, c.y, c.w*0.5, c.w*0.16, 0, 0, Math.PI*2);
-      ctx.fill();
-    });
-
-    // Far Kurdistan Mountain Range
-    const offsetFar = (frame * 0.35 * getSpeedMultiplier()) % 320;
-    ctx.fillStyle = "#2d4c5b";
-    ctx.beginPath();
-    ctx.moveTo(0, roadTop);
-    for(let x=-320; x<=W+320; x+=160){
-      const px = x - offsetFar;
-      ctx.lineTo(px, roadTop - 85 - ((Math.abs(px*13)%70)));
-      ctx.lineTo(px+80, roadTop - 155);
+    // Valley mist & Kurdistan mountains
+    const off = (frame * 0.4 * getSpeedMult()) % 280;
+    ctx.fillStyle = "#5c6d73";
+    ctx.beginPath(); ctx.moveTo(0, horizonY);
+    for(let x=-280; x<=W+280; x+=140){
+      const px = x - off;
+      ctx.lineTo(px+70, horizonY - 82);
+      ctx.lineTo(px+140, horizonY - 12);
     }
-    ctx.lineTo(W, roadTop);
-    ctx.closePath();
-    ctx.fill();
+    ctx.lineTo(W, horizonY); ctx.closePath(); ctx.fill();
 
-    // Mid Highland Ridge + Snow caps
-    const offsetMid = (frame * 0.75 * getSpeedMultiplier()) % 260;
-    ctx.fillStyle = "#3a6659";
-    ctx.beginPath();
-    ctx.moveTo(0, roadTop);
-    for(let x=-260; x<=W+260; x+=130){
-      const px = x - offsetMid;
-      ctx.lineTo(px+65, roadTop - 95);
-      ctx.lineTo(px+130, roadTop - 25);
-    }
-    ctx.lineTo(W, roadTop);
-    ctx.closePath();
-    ctx.fill();
-
-    // Village houses along sides
-    villages.forEach(v=>{
-      const vx = W*0.5 + v.side * (W*0.36 + (v.x % 180));
-      const vy = roadTop + 2;
-      ctx.fillStyle = "#cbb596";
-      ctx.fillRect(vx - 16, vy - v.h, 32, v.h);
-      ctx.fillStyle = "#6e3d2e";
-      ctx.beginPath();
-      ctx.moveTo(vx - 20, vy - v.h);
-      ctx.lineTo(vx, vy - v.h - 14);
-      ctx.lineTo(vx + 20, vy - v.h);
-      ctx.closePath();
-      ctx.fill();
-    });
+    // Carved stone temple gate pillars on horizon
+    const cx = W * 0.5;
+    const gateW = Math.min(W * 0.36, 260);
+    ctx.fillStyle = "#7c7265";
+    ctx.fillRect(cx - gateW*0.5 - 26, horizonY - 125, 34, 125);
+    ctx.fillRect(cx + gateW*0.5 - 8, horizonY - 125, 34, 125);
+    ctx.fillStyle = "#5a5248";
+    ctx.fillRect(cx - gateW*0.5 - 34, horizonY - 138, gateW + 68, 18);
+    // Emerald accents
+    ctx.fillStyle = "#2ea877";
+    ctx.fillRect(cx - gateW*0.5 - 22, horizonY - 144, 24, 9);
+    ctx.fillRect(cx + gateW*0.5 - 2, horizonY - 144, 24, 9);
   }
 
-  function drawRoad3D(){
-    // Ground / Grass
-    const grass = ctx.createLinearGradient(0,roadTop,0,H);
-    grass.addColorStop(0,"#3a6343");
-    grass.addColorStop(1,"#1d3826");
-    ctx.fillStyle = grass;
-    ctx.fillRect(0, roadTop, W, H - roadTop);
+  function drawTempleBridge(){
+    // Abyss / valley below
+    const abyss = ctx.createLinearGradient(0, horizonY, 0, H);
+    abyss.addColorStop(0, stage % 3 === 2 ? "#4da1c9" : "#c79a52");
+    abyss.addColorStop(1, stage % 3 === 2 ? "#183e59" : "#4a331d");
+    ctx.fillStyle = abyss;
+    ctx.fillRect(0, horizonY, W, H - horizonY);
 
-    // Trapezoid Road
-    const topW = Math.min(W * 0.24, 210);
+    const topW = Math.min(W * 0.25, 220);
     const botW = Math.min(W * 0.92, 820);
     const cx = W * 0.5;
 
-    const roadGrad = ctx.createLinearGradient(0, roadTop, 0, roadBottom);
-    roadGrad.addColorStop(0, "#5e574d");
-    roadGrad.addColorStop(1, "#3b3630");
-    ctx.fillStyle = roadGrad;
+    // Bridge base
+    ctx.fillStyle = "#4b4238";
     ctx.beginPath();
-    ctx.moveTo(cx - topW*0.5, roadTop);
-    ctx.lineTo(cx + topW*0.5, roadTop);
-    ctx.lineTo(cx + botW*0.5, roadBottom);
-    ctx.lineTo(cx - botW*0.5, roadBottom);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(cx - topW*0.56, horizonY);
+    ctx.lineTo(cx + topW*0.56, horizonY);
+    ctx.lineTo(cx + botW*0.58, groundY);
+    ctx.lineTo(cx - botW*0.58, groundY);
+    ctx.closePath(); ctx.fill();
 
-    // Scrolling perspective stripes
-    const scroll = (frame * 0.024 * getSpeedMultiplier()) % 1;
-    for(let i=0;i<9;i++){
-      const t = ((i + scroll) / 9);
+    // Carved golden-stone tiles
+    const scroll = (frame * 0.025 * getSpeedMult()) % 1;
+    for(let i=0;i<10;i++){
+      const t = (i + scroll) / 10;
       const p = Math.pow(t, 1.7);
-      const y = roadTop + p * (roadBottom - roadTop);
-      const w = topW + p * (botW - topW);
-      const h = Math.max(2, p * 14);
+      const nextP = Math.pow(Math.min(1, t + 0.085), 1.7);
+      const y1 = horizonY + p * (groundY - horizonY);
+      const y2 = horizonY + nextP * (groundY - horizonY);
+      const w1 = lerp(topW, botW, p);
+      const w2 = lerp(topW, botW, nextP);
 
-      ctx.fillStyle = "rgba(235,210,155,.55)";
-      // Two lane dividers
-      for(const div of [-0.21, 0.21]){
-        ctx.fillRect(cx + div*w - (p*4+1), y, p*8+2, h);
-      }
-      // Edge stones
-      ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,.35)" : "rgba(180,65,45,.45)";
-      ctx.fillRect(cx - w*0.5 - p*8, y, p*8+2, h);
-      ctx.fillRect(cx + w*0.5, y, p*8+2, h);
+      ctx.fillStyle = i % 2 === 0 ? "#c8a35a" : "#b38d46";
+      ctx.beginPath();
+      ctx.moveTo(cx - w1*0.5, y1); ctx.lineTo(cx + w1*0.5, y1);
+      ctx.lineTo(cx + w2*0.5, y2); ctx.lineTo(cx - w2*0.5, y2);
+      ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = "rgba(58,45,30,.55)";
+      ctx.lineWidth = Math.max(1, p*3);
+      ctx.stroke();
+
+      // Side parapets
+      ctx.fillStyle = "#756a5d";
+      ctx.fillRect(cx - w2*0.56, y1, p*18+4, Math.max(2, y2-y1));
+      ctx.fillRect(cx + w2*0.5, y1, p*18+4, Math.max(2, y2-y1));
     }
   }
 
   function projectZ(z, lane){
     const p = Math.pow(1 - Math.max(0, Math.min(1, z)), 1.65);
-    const y = roadTop + p * (roadBottom - roadTop - 38);
-    const roadW = lerp(Math.min(W*0.24, 210), Math.min(W*0.88, 760), p);
+    const y = horizonY + p * (groundY - horizonY - 42);
+    const roadW = lerp(Math.min(W*0.25, 220), Math.min(W*0.88, 760), p);
     const x = W*0.5 + lanes[lane] * (roadW * 0.34);
-    const scale = 0.22 + p * 0.92;
-    return { x, y, scale, p };
+    const scale = 0.22 + p * 0.94;
+    return { x, y, scale };
   }
 
-  function lerp(a,b,t){ return a + (b - a) * t; }
-
   function drawObstacle(o){
-    const pr = projectZ(o.z, o.lane);
-    const s = pr.scale;
-    ctx.save();
-    ctx.translate(pr.x, pr.y);
-
-    // Shadow
+    const pr = projectZ(o.z, o.lane), s = pr.scale;
+    ctx.save(); ctx.translate(pr.x, pr.y);
     ctx.fillStyle = "rgba(0,0,0,.35)";
-    ctx.beginPath();
-    ctx.ellipse(0, 6*s, 34*s, 9*s, 0, 0, Math.PI*2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 6*s, 32*s, 8*s, 0, 0, Math.PI*2); ctx.fill();
 
-    if(o.kind === "rock"){
-      ctx.fillStyle = "#6c6259";
-      ctx.beginPath();
-      ctx.moveTo(-30*s, 0);
-      ctx.lineTo(-20*s, -34*s);
-      ctx.lineTo(4*s, -46*s);
-      ctx.lineTo(31*s, -22*s);
-      ctx.lineTo(28*s, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = "#8d8176";
-      ctx.beginPath();
-      ctx.moveTo(-20*s, -34*s);
-      ctx.lineTo(4*s, -46*s);
-      ctx.lineTo(6*s, -16*s);
-      ctx.closePath();
-      ctx.fill();
-    }else if(o.kind === "barricade"){
-      ctx.fillStyle = "#4d2f22";
-      ctx.fillRect(-32*s, -40*s, 64*s, 40*s);
-      ctx.fillStyle = "#d9ab47";
-      ctx.fillRect(-32*s, -30*s, 64*s, 8*s);
-      ctx.fillRect(-32*s, -14*s, 64*s, 8*s);
+    if(o.kind === "stone"){
+      ctx.fillStyle = "#6e6459";
+      ctx.beginPath(); ctx.moveTo(-28*s,0); ctx.lineTo(-18*s,-34*s); ctx.lineTo(6*s,-44*s); ctx.lineTo(29*s,-18*s); ctx.lineTo(26*s,0); ctx.closePath(); ctx.fill();
+    }else if(o.kind === "pillar"){
+      ctx.fillStyle = "#5a5146"; ctx.fillRect(-22*s, -58*s, 44*s, 58*s);
+      ctx.fillStyle = "#d9ab47"; ctx.fillRect(-24*s, -44*s, 48*s, 8*s);
     }else{
-      // Overhead arch (slide under)
-      ctx.fillStyle = "#5b3b2c";
-      ctx.fillRect(-36*s, -76*s, 9*s, 76*s);
-      ctx.fillRect(27*s, -76*s, 9*s, 76*s);
-      ctx.fillStyle = "#9e3b2b";
-      ctx.fillRect(-42*s, -86*s, 84*s, 28*s);
-      ctx.fillStyle = "#f3d485";
-      ctx.fillRect(-38*s, -75*s, 76*s, 6*s);
+      ctx.fillStyle = "#594e43"; ctx.fillRect(-35*s,-78*s,9*s,78*s); ctx.fillRect(26*s,-78*s,9*s,78*s);
+      ctx.fillStyle = "#8c3527"; ctx.fillRect(-42*s,-88*s,84*s,24*s);
     }
     ctx.restore();
   }
 
   function drawCoin(c){
-    const pr = projectZ(c.z, c.lane);
-    const s = pr.scale;
-    const bob = Math.sin(frame*0.14 + c.z*12) * 5 * s;
-    const airLift = c.air ? -42*s : -18*s;
-    const spin = Math.abs(Math.cos(frame*0.09 + c.z*6));
-
-    ctx.save();
-    ctx.translate(pr.x, pr.y + airLift + bob);
-    ctx.fillStyle = "rgba(0,0,0,.22)";
-    ctx.beginPath();
-    ctx.ellipse(0, -airLift - bob + 4*s, 11*s, 3*s, 0, 0, Math.PI*2);
-    ctx.fill();
-
-    ctx.fillStyle = "#e8be53";
-    ctx.strokeStyle = "#8a5d14";
-    ctx.lineWidth = Math.max(1.5, 2.5*s);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, Math.max(3, 13*s*spin), 13*s, 0, 0, Math.PI*2);
-    ctx.fill();
-    ctx.stroke();
+    const pr = projectZ(c.z, c.lane), s = pr.scale;
+    const lift = c.air ? -44*s : -18*s;
+    const spin = Math.abs(Math.cos(frame*0.09 + c.z*7));
+    ctx.save(); ctx.translate(pr.x, pr.y + lift);
+    ctx.fillStyle = "#f2c95c"; ctx.strokeStyle = "#7c5210"; ctx.lineWidth = Math.max(1.5, 2.2*s);
+    ctx.beginPath(); ctx.ellipse(0, 0, Math.max(3, 12*s*spin), 12*s, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
-  function drawPlayer(){
-    const targetLaneX = lerp(lanes[0], lanes[2], player.lane * 0.5);
-    player.laneX = lerp(player.laneX, targetLaneX, 0.22);
+  // Rear third-person Kurdish runner (Temple Run 2 perspective)
+  function drawPlayerRear(){
+    const targetX = lerp(lanes[0], lanes[2], player.lane * 0.5);
+    player.laneX = lerp(player.laneX, targetX, 0.22);
     player.tilt = lerp(player.tilt, 0, 0.16);
-
     const roadW = Math.min(W*0.88, 760);
     const px = W*0.5 + player.laneX * (roadW * 0.34);
-    const py = roadBottom - 26 + player.y;
-
-    const sliding = player.slideTimer > 0;
-    const shirt = getItem("shirt");
-    const pants = getItem("pants");
-    const head = getItem("head");
-    const belt = getItem("belt");
-    const shoes = getItem("shoes");
+    const py = groundY - 34 + player.y;
 
     if(invuln > 0 && Math.floor(invuln/4) % 2 === 0) return;
 
-    ctx.save();
-    ctx.translate(px, py);
-    ctx.rotate(player.tilt);
+    const shirt = getItem("shirt"), pants = getItem("pants"), head = getItem("head"), belt = getItem("belt"), shoes = getItem("shoes");
+    const sliding = player.slideTimer > 0;
+    const swing = Math.sin(player.runPhase) * 14;
 
-    // Ground shadow
+    ctx.save(); ctx.translate(px, py); ctx.rotate(player.tilt);
     ctx.fillStyle = "rgba(0,0,0,.42)";
-    ctx.beginPath();
-    ctx.ellipse(0, 22 - player.y, sliding ? 34 : 24, 8, 0, 0, Math.PI*2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 30 - player.y, sliding ? 34 : 23, 8, 0, 0, Math.PI*2); ctx.fill();
+    if(sliding){ ctx.translate(0, 14); ctx.scale(1.15, 0.6); }
 
-    if(sliding){
-      ctx.translate(0, 14);
-      ctx.scale(1.18, 0.62);
-    }
-
-    const swing = Math.sin(player.runPhase) * 16;
-
-    // Legs (شەڕواڵ)
+    // Legs (rear)
     ctx.fillStyle = pants.color;
     ctx.beginPath();
-    ctx.roundRect(-17, -18 + swing*0.35, 14, 34, 6);
-    ctx.roundRect(3, -18 - swing*0.35, 14, 34, 6);
+    ctx.roundRect(-16, -12 + swing*0.35, 13, 34, 5);
+    ctx.roundRect(3, -12 - swing*0.35, 13, 34, 5);
     ctx.fill();
 
-    // Shoes (پێڵاو)
+    // Shoes
     ctx.fillStyle = shoes.color;
     ctx.beginPath();
-    ctx.roundRect(-19, 10 + swing*0.35, 17, 10, 4);
-    ctx.roundRect(2, 10 - swing*0.35, 17, 10, 4);
+    ctx.roundRect(-18, 18 + swing*0.35, 16, 10, 4);
+    ctx.roundRect(2, 18 - swing*0.35, 16, 10, 4);
     ctx.fill();
 
-    // Torso (کراس) with 3D shading
-    const bodyGrad = ctx.createLinearGradient(-22,-54,22,-14);
-    bodyGrad.addColorStop(0, shirt.accent);
-    bodyGrad.addColorStop(0.55, shirt.color);
-    bodyGrad.addColorStop(1, "#0d1a20");
-    ctx.fillStyle = bodyGrad;
-    ctx.beginPath();
-    ctx.moveTo(-22, -54);
-    ctx.lineTo(22, -54);
-    ctx.lineTo(18, -14);
-    ctx.lineTo(-18, -14);
-    ctx.closePath();
-    ctx.fill();
+    // Back torso
+    const grad = ctx.createLinearGradient(-22,-54,22,-10);
+    grad.addColorStop(0, shirt.accent); grad.addColorStop(1, shirt.color);
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.moveTo(-23,-54); ctx.lineTo(23,-54); ctx.lineTo(17,-10); ctx.lineTo(-17,-10); ctx.closePath(); ctx.fill();
 
-    // Belt (پشتێن)
-    ctx.fillStyle = belt.color;
-    ctx.fillRect(-19, -24, 38, 8);
-    ctx.fillStyle = belt.accent;
-    ctx.fillRect(-6, -25, 12, 10);
+    // Belt
+    ctx.fillStyle = belt.color; ctx.fillRect(-18,-20,36,8);
 
     // Arms
-    ctx.fillStyle = "#d49b72";
+    ctx.fillStyle = "#c98f66";
     ctx.beginPath();
-    ctx.roundRect(-29, -51 - swing*0.3, 9, 25, 4);
-    ctx.roundRect(20, -51 + swing*0.3, 9, 25, 4);
+    ctx.roundRect(-29, -50 - swing*0.3, 9, 25, 4);
+    ctx.roundRect(20, -50 + swing*0.3, 9, 25, 4);
     ctx.fill();
 
-    // Neck & Realistic Proportions Head
-    ctx.fillStyle = "#c98e65";
-    ctx.fillRect(-5, -62, 10, 10);
+    // Back of head + Kurdish headwear
+    ctx.fillStyle = "#c98f66";
+    ctx.beginPath(); ctx.arc(0, -70, 13.5, 0, Math.PI*2); ctx.fill();
 
-    ctx.fillStyle = "#d89f76";
+    ctx.fillStyle = head.color;
+    ctx.beginPath(); ctx.arc(0, -73, 15, Math.PI*0.95, Math.PI*2.05); ctx.lineTo(15,-62); ctx.lineTo(-15,-62); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = head.accent; ctx.fillRect(-13,-78,26,4);
+    // Flowing scarf/jamana tail
     ctx.beginPath();
-    ctx.ellipse(0, -76, 13.5, 15.5, 0, 0, Math.PI*2);
-    ctx.fill();
-
-    // Subtle eyes & eyebrows (less cartoony)
-    ctx.fillStyle = "#2b1d16";
-    ctx.fillRect(-7, -79, 4, 2.5);
-    ctx.fillRect(3, -79, 4, 2.5);
-    ctx.fillStyle = "#181311";
-    ctx.fillRect(-8, -83, 6, 1.8);
-    ctx.fillRect(2, -83, 6, 1.8);
-
-    // Kurdish Headwear (جامانە / سەرپۆش)
-    if(state.gender === "female"){
-      ctx.fillStyle = head.color;
-      ctx.beginPath();
-      ctx.arc(0, -80, 15, Math.PI*0.92, Math.PI*2.08);
-      ctx.lineTo(17, -64);
-      ctx.lineTo(-17, -64);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = head.accent;
-      ctx.fillRect(-13, -89, 26, 4);
-    }else{
-      ctx.fillStyle = head.color;
-      ctx.beginPath();
-      ctx.ellipse(0, -86, 15.5, 8.5, 0, 0, Math.PI*2);
-      ctx.fill();
-      ctx.fillStyle = head.accent;
-      ctx.fillRect(-14, -88, 28, 3.5);
-      // Tail of jamana
-      ctx.beginPath();
-      ctx.moveTo(12, -84);
-      ctx.lineTo(24 + Math.sin(player.runPhase)*4, -74);
-      ctx.lineTo(14, -73);
-      ctx.closePath();
-      ctx.fill();
-    }
-
+    ctx.moveTo(8,-68); ctx.quadraticCurveTo(22,-60, 28 + Math.sin(player.runPhase)*6, -46); ctx.lineTo(12,-52);
+    ctx.closePath(); ctx.fill();
     ctx.restore();
   }
 
   function update(){
     frame++;
-    const mult = getSpeedMultiplier();
+    const mult = getSpeedMult();
     score += 0.22 * mult;
     stage = Math.min(20, 1 + Math.floor(score / 450));
 
-    clouds.forEach(c=>{
-      c.x -= c.speed * mult;
-      if(c.x < -120) c.x = W + 120;
-    });
-
-    // Player physics
-    if(!player.grounded){
-      player.y += player.vy;
-      player.vy += 0.68;
-      if(player.y >= 0){
-        player.y = 0;
-        player.vy = 0;
-        player.grounded = true;
-      }
-    }
+    if(!player.grounded){ player.y += player.vy; player.vy += 0.68; if(player.y >= 0){ player.y = 0; player.vy = 0; player.grounded = true; } }
     if(player.slideTimer > 0) player.slideTimer--;
     if(invuln > 0) invuln--;
-    if(screenShake > 0) screenShake *= 0.86;
-    if(player.grounded && player.slideTimer === 0){
-      player.runPhase += 0.24 * mult;
-    }
+    if(shake > 0) shake *= 0.85;
+    if(player.grounded && player.slideTimer === 0) player.runPhase += 0.25 * mult;
 
-    // Spawn
     spawnCooldown -= mult;
-    if(spawnCooldown <= 0){
-      spawnWave();
-      spawnCooldown = Math.max(36, 78 - stage * 3);
-    }
+    if(spawnCooldown <= 0){ spawnWave(); spawnCooldown = Math.max(36, 78 - stage * 3); }
 
     const dz = 0.0115 * mult;
     obstacles.forEach(o=> o.z -= dz);
     coins.forEach(c=> c.z -= dz);
 
-    // Collisions
     obstacles.forEach(o=>{
       if(o.hit) return;
       if(o.z < 0.13 && o.z > 0.01 && o.lane === player.lane){
-        const isAir = player.y < -36;
-        const isSliding = player.slideTimer > 0;
-        let blocked = false;
-        if(o.kind === "arch"){
-          blocked = !isSliding;
-        }else{
-          blocked = !isAir;
-        }
+        const blocked = o.kind === "arch" ? player.slideTimer <= 0 : player.y > -36;
         if(blocked){
-          o.hit = true;
-          lives--;
-          invuln = 65;
-          screenShake = 12;
-          sfxHit();
-          spawnBurst(laneToX(lanes[player.lane]), roadBottom - 35, "#d45b42", 14);
+          o.hit = true; lives--; invuln = 65; shake = 12; sfxHit();
+          spawnBurst(W*0.5 + lanes[player.lane]*(Math.min(W*0.88,760)*0.34), groundY - 40, "#d45b42", 14);
           if(lives <= 0) endGame();
         }
       }
@@ -1038,67 +681,36 @@ button.btn:active{transform:scale(.96)}
 
     coins.forEach(c=>{
       if(c.taken) return;
-      if(c.z < 0.16 && c.z > 0.0 && c.lane === player.lane){
-        const playerAir = player.y < -25;
-        if(c.air === playerAir || Math.abs(c.z - 0.08) < 0.05){
-          c.taken = true;
-          runCoins++;
-          score += 15;
-          sfxCoin();
-          spawnBurst(laneToX(lanes[player.lane]), roadBottom - 45, "#f3d485", 8);
+      if(c.z < 0.16 && c.z > 0 && c.lane === player.lane){
+        const air = player.y < -25;
+        if(c.air === air || Math.abs(c.z - 0.08) < 0.05){
+          c.taken = true; runCoins++; score += 15; sfxCoin();
+          spawnBurst(W*0.5 + lanes[player.lane]*(Math.min(W*0.88,760)*0.34), groundY - 50, "#f5d88c", 8);
         }
       }
     });
 
     obstacles = obstacles.filter(o=> o.z > -0.1);
     coins = coins.filter(c=> c.z > -0.1 && !c.taken);
-
-    particles.forEach(p=>{
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.16;
-      p.life--;
-    });
+    particles.forEach(p=>{ p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life--; });
     particles = particles.filter(p=> p.life > 0);
-
     syncHUD();
   }
 
   function render(){
     ctx.save();
-    if(screenShake > 0.5){
-      ctx.translate((Math.random()-0.5)*screenShake, (Math.random()-0.5)*screenShake);
-    }
-    drawSkyAndMountains();
-    drawRoad3D();
-
-    // Depth sort objects
-    const drawList = [
-      ...obstacles.map(o=>({ z:o.z, draw:()=>drawObstacle(o) })),
-      ...coins.map(c=>({ z:c.z, draw:()=>drawCoin(c) }))
-    ].sort((a,b)=> b.z - a.z);
-
-    drawList.forEach(item=> item.draw());
-    drawPlayer();
-
-    particles.forEach(p=>{
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = Math.max(0, p.life / 35);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 4, 0, Math.PI*2);
-      ctx.fill();
-    });
+    if(shake > 0.5) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+    drawTempleBackdrop();
+    drawTempleBridge();
+    const list = [...obstacles.map(o=>({z:o.z,draw:()=>drawObstacle(o)})), ...coins.map(c=>({z:c.z,draw:()=>drawCoin(c)}))].sort((a,b)=>b.z-a.z);
+    list.forEach(i=> i.draw());
+    drawPlayerRear();
+    particles.forEach(p=>{ ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, p.life/35); ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fill(); });
     ctx.globalAlpha = 1;
     ctx.restore();
   }
 
-  function loop(){
-    if(running && !paused){
-      update();
-      render();
-    }
-    requestAnimationFrame(loop);
-  }
+  function loop(){ if(running && !paused){ update(); render(); } requestAnimationFrame(loop); }
 
   function syncHUD(){
     document.getElementById("hudName").textContent = state.name;
@@ -1110,75 +722,32 @@ button.btn:active{transform:scale(.96)}
   }
 
   // Menus & Shop
-  let activeShopCat = "all";
-  function hideAllPanels(){
-    ["menuPanel","shopPanel","charPanel","lbPanel","settingsPanel","pausePanel","overPanel"]
-      .forEach(id=> document.getElementById(id).style.display = "none");
-  }
-
-  function setGender(g){
-    state.gender = g;
-    saveState();
-    refreshMenus();
-  }
+  let activeShopCat = "all", shopReturnPanel = "menuPanel";
+  function hideAllPanels(){ ["menuPanel","shopPanel","charPanel","lbPanel","settingsPanel","pausePanel","overPanel"].forEach(id=> document.getElementById(id).style.display = "none"); }
+  function setGender(g){ state.gender = g; saveState(); refreshMenus(); }
 
   function renderShop(){
     document.getElementById("shopCoins").textContent = state.coins;
-    const grid = document.getElementById("shopGrid");
-    grid.innerHTML = "";
-    const catNames = { shirt:"کراس", pants:"شەڕواڵ", head:"جامانە / سەرپۆش", belt:"پشتێن", shoes:"پێڵاو" };
+    const grid = document.getElementById("shopGrid"); grid.innerHTML = "";
+    const catNames = { shirt:"کراس", pants:"شەڕواڵ", head:"جامانە / لەچک", belt:"پشتێن", shoes:"پێڵاو" };
     const list = activeShopCat === "all" ? SHOP_ITEMS : SHOP_ITEMS.filter(x=>x.cat === activeShopCat);
-
     list.forEach(item=>{
-      const owned = state.owned.includes(item.id);
-      const equipped = state.equipped[item.cat] === item.id;
-      const div = document.createElement("div");
-      div.className = "item" + (equipped ? " equipped" : "");
-      div.innerHTML = `
-        <div class="item-top">
-          <div class="swatch" style="background:linear-gradient(135deg,${item.accent},${item.color})"></div>
-          <div>
-            <div class="item-name">${item.name}</div>
-            <div class="item-cat">${catNames[item.cat]}</div>
-          </div>
-        </div>
-        <div class="item-price">${owned ? (equipped ? "✅ لەبەرکراوە" : "کڕدراوە") : item.price + " 🪙"}</div>
-        <button style="background:${equipped ? "#2a6f5e" : owned ? "#218c78" : "#d9ab47"};color:${equipped || owned ? "#fff" : "#131d24"}">
-          ${equipped ? "چالاکە" : owned ? "لەبەری بکە" : "کڕین"}
-        </button>
-      `;
+      const owned = state.owned.includes(item.id), equipped = state.equipped[item.cat] === item.id;
+      const div = document.createElement("div"); div.className = "item" + (equipped ? " equipped" : "");
+      div.innerHTML = `<div class="item-top"><div class="swatch" style="background:linear-gradient(135deg,${item.accent},${item.color})"></div><div><div class="item-name">${item.name}</div><div class="item-cat">${catNames[item.cat]}</div></div></div><div class="item-price">${owned ? (equipped ? "✅ لەبەرکراوە" : "کڕدراوە") : item.price + " 🪙"}</div><button style="background:${equipped ? "#2a6f5e" : owned ? "#218c78" : "#d9ab47"};color:${equipped || owned ? "#fff" : "#17130d"}">${equipped ? "چالاکە" : owned ? "لەبەری بکە" : "کڕین"}</button>`;
       div.querySelector("button").onclick = ()=>{
         if(equipped) return;
-        if(owned){
-          state.equipped[item.cat] = item.id;
-          saveState();
-          toast(`«${item.name}» لەبەرکرا`);
-          renderShop();
-        }else if(state.coins >= item.price){
-          state.coins -= item.price;
-          state.owned.push(item.id);
-          state.equipped[item.cat] = item.id;
-          saveState();
-          sfxCoin();
-          toast(`«${item.name}» کڕدرا و لەبەرکرا`);
-          renderShop();
-          refreshMenus();
-        }else{
-          toast("دراوی پێویستت نییە!");
-        }
+        if(owned){ state.equipped[item.cat] = item.id; saveState(); toast(`«${item.name}» لەبەرکرا`); renderShop(); }
+        else if(state.coins >= item.price){ state.coins -= item.price; state.owned.push(item.id); state.equipped[item.cat] = item.id; saveState(); sfxCoin(); toast(`«${item.name}» کڕدرا`); renderShop(); refreshMenus(); }
+        else toast("دراوی پێویستت نییە!");
       };
       grid.appendChild(div);
     });
   }
 
   function renderLeaderboard(){
-    const body = document.getElementById("lbBody");
-    body.innerHTML = "";
-    state.leaderboard.forEach((row, i)=>{
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${i+1}</td><td>${row.name}</td><td>${row.score}</td><td>${row.stage}</td><td>${row.coins}</td>`;
-      body.appendChild(tr);
-    });
+    const body = document.getElementById("lbBody"); body.innerHTML = "";
+    state.leaderboard.forEach((r,i)=> body.innerHTML += `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.score}</td><td>${r.stage}</td><td>${r.coins}</td></tr>`);
   }
 
   function refreshMenus(){
@@ -1191,88 +760,43 @@ button.btn:active{transform:scale(.96)}
     document.getElementById("toggleSoundBtn").textContent = state.settings.sound ? "چالاک" : "کوژاوە";
     document.getElementById("speedModeSelect").value = state.settings.speedMode;
     document.getElementById("touchModeSelect").value = state.settings.touchMode;
-
-    const eq = state.equipped;
-    const findName = id => (SHOP_ITEMS.find(x=>x.id===id)||{}).name || "";
-    document.getElementById("equippedSummary").innerHTML = `
-      <b>جل‌وبەرگی چالاک:</b>
-      <span>• کراس: ${findName(eq.shirt)}</span>
-      <span>• شەڕواڵ: ${findName(eq.pants)}</span>
-      <span>• سەرپۆش: ${findName(eq.head)}</span>
-      <span>• پشتێن: ${findName(eq.belt)}</span>
-      <span>• پێڵاو: ${findName(eq.shoes)}</span>
-    `;
+    const eq = state.equipped, findName = id => (SHOP_ITEMS.find(x=>x.id===id)||{}).name || "";
+    document.getElementById("equippedSummary").innerHTML = `<b>جل‌وبەرگی چالاک:</b><span>• کراس: ${findName(eq.shirt)}</span><span>• شەڕواڵ: ${findName(eq.pants)}</span><span>• سەرپۆش: ${findName(eq.head)}</span><span>• پشتێن: ${findName(eq.belt)}</span><span>• پێڵاو: ${findName(eq.shoes)}</span>`;
   }
 
-  function togglePause(){
-    if(!running) return;
-    paused = !paused;
-    document.getElementById("pausePanel").style.display = paused ? "flex" : "none";
-    updateTouchVisibility();
-  }
+  function togglePause(){ if(!running) return; paused = !paused; document.getElementById("pausePanel").style.display = paused ? "flex" : "none"; updateTouchVisibility(); }
 
-  // Wiring
   document.getElementById("chooseMale").onclick = ()=>setGender("male");
   document.getElementById("chooseFemale").onclick = ()=>setGender("female");
   document.getElementById("charMale").onclick = ()=>setGender("male");
   document.getElementById("charFemale").onclick = ()=>setGender("female");
   document.getElementById("btnStart").onclick = startGame;
 
-  let shopReturnPanel = "menuPanel";
-  function openShop(fromId){
-    shopReturnPanel = fromId;
-    hideAllPanels();
-    renderShop();
-    document.getElementById("shopPanel").style.display = "flex";
-  }
+  function openShop(fromId){ shopReturnPanel = fromId; hideAllPanels(); renderShop(); document.getElementById("shopPanel").style.display = "flex"; }
   document.getElementById("btnOpenShop").onclick = ()=>openShop("menuPanel");
   document.getElementById("btnShopHud").onclick = ()=>{ paused = true; openShop("pausePanel"); };
   document.getElementById("charToShop").onclick = ()=>openShop("charPanel");
   document.getElementById("btnPauseShop").onclick = ()=>openShop("pausePanel");
   document.getElementById("btnOverShop").onclick = ()=>openShop("overPanel");
-  document.getElementById("btnCloseShop").onclick = ()=>{
-    hideAllPanels();
-    refreshMenus();
-    document.getElementById(shopReturnPanel).style.display = "flex";
-  };
+  document.getElementById("btnCloseShop").onclick = ()=>{ hideAllPanels(); refreshMenus(); document.getElementById(shopReturnPanel).style.display = "flex"; };
 
   document.querySelectorAll("#shopTabs .tab").forEach(tab=>{
-    tab.onclick = ()=>{
-      document.querySelectorAll("#shopTabs .tab").forEach(t=>t.classList.remove("active"));
-      tab.classList.add("active");
-      activeShopCat = tab.dataset.cat;
-      renderShop();
-    };
+    tab.onclick = ()=>{ document.querySelectorAll("#shopTabs .tab").forEach(t=>t.classList.remove("active")); tab.classList.add("active"); activeShopCat = tab.dataset.cat; renderShop(); };
   });
 
   document.getElementById("btnOpenChar").onclick = ()=>{ hideAllPanels(); refreshMenus(); document.getElementById("charPanel").style.display="flex"; };
   document.getElementById("btnCloseChar").onclick = ()=>{ hideAllPanels(); document.getElementById("menuPanel").style.display="flex"; };
-
   document.getElementById("btnOpenLB").onclick = ()=>{ hideAllPanels(); renderLeaderboard(); document.getElementById("lbPanel").style.display="flex"; };
   document.getElementById("btnOverLB").onclick = ()=>{ hideAllPanels(); renderLeaderboard(); document.getElementById("lbPanel").style.display="flex"; };
   document.getElementById("btnCloseLB").onclick = ()=>{ hideAllPanels(); document.getElementById("menuPanel").style.display="flex"; };
   document.getElementById("btnClearLB").onclick = ()=>{ state.leaderboard = []; saveState(); renderLeaderboard(); toast("لیست سڕایەوە"); };
-
   document.getElementById("btnOpenSettings").onclick = ()=>{ hideAllPanels(); refreshMenus(); document.getElementById("settingsPanel").style.display="flex"; };
   document.getElementById("btnCloseSettings").onclick = ()=>{ hideAllPanels(); document.getElementById("menuPanel").style.display="flex"; };
-  document.getElementById("toggleSoundBtn").onclick = ()=>{
-    state.settings.sound = !state.settings.sound;
-    saveState();
-    refreshMenus();
-    syncHUD();
-    if(state.settings.sound && running && !paused) startBGM(); else stopBGM();
-  };
+  document.getElementById("toggleSoundBtn").onclick = ()=>{ state.settings.sound = !state.settings.sound; saveState(); refreshMenus(); syncHUD(); if(state.settings.sound && running && !paused) startBGM(); else stopBGM(); };
   document.getElementById("btnMuteHud").onclick = ()=>document.getElementById("toggleSoundBtn").click();
   document.getElementById("speedModeSelect").onchange = e=>{ state.settings.speedMode = e.target.value; saveState(); };
   document.getElementById("touchModeSelect").onchange = e=>{ state.settings.touchMode = e.target.value; saveState(); updateTouchVisibility(); };
-  document.getElementById("btnResetAll").onclick = ()=>{
-    localStorage.removeItem(STORAGE_KEY);
-    state = structuredClone(DEFAULT_STATE);
-    saveState();
-    refreshMenus();
-    toast("هەموو داتاکان گەڕێنرانەوە بۆ سەرەتا");
-  };
-
+  document.getElementById("btnResetAll").onclick = ()=>{ localStorage.removeItem(STORAGE_KEY); state = structuredClone(DEFAULT_STATE); saveState(); refreshMenus(); toast("داتاکان گەڕێنرانەوە"); };
   document.getElementById("btnPauseHud").onclick = togglePause;
   document.getElementById("btnResume").onclick = togglePause;
   document.getElementById("btnRestartPause").onclick = startGame;
@@ -1280,11 +804,7 @@ button.btn:active{transform:scale(.96)}
   document.getElementById("btnExitMenu").onclick = ()=>{ running=false; paused=false; stopBGM(); hideAllPanels(); refreshMenus(); document.getElementById("menuPanel").style.display="flex"; };
   document.getElementById("btnOverMenu").onclick = ()=>{ hideAllPanels(); refreshMenus(); document.getElementById("menuPanel").style.display="flex"; };
 
-  resize();
-  initScenery();
-  refreshMenus();
-  render();
-  requestAnimationFrame(loop);
+  resize(); refreshMenus(); render(); requestAnimationFrame(loop);
 })();
 </script>
 </body>
